@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basta Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="modal-styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand-wrapper">
+                <img src="images/lspu-logo.png.jpg" alt="LSPU Logo" class="university-logo">
+                <div class="nav-brand">Basta Portfolio Ko</div>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#timeline" class="nav-link">Timeline</a></li>
+                <li><a href="#resume" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <div class="hero-badge">
+                        <span>Available for Work</span>
+                    </div>
+                    <h1 class="hero-name">
+                        <span class="name-first">Jay Mark</span>
+                        <span class="name-last">Del Valle</span>
+                    </h1>
+                    <div class="hero-role">
+                        <div class="role-line"></div>
+                        <h2 class="role-text" id="typingText"></h2>
+                    </div>
+                    <p class="hero-desc">IT Student at Laguna State Polytechnic University, specializing in creating modern, accessible web applications with a focus on user experience and clean design.</p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <div class="stat-num">2+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">2+</div>
+                            <div class="stat-label">Projects Done</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">100%</div>
+                            <div class="stat-label">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="photo-wrapper">
+                        <div class="photo-border photo-border-1"></div>
+                        <div class="photo-border photo-border-2"></div>
+                        <div class="photo-container">
+                            <img src="images/profile.jpg.jpg" alt="Jay Mark Del Valle" class="profile-photo">
+                        </div>
+                        <div class="photo-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>01</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-subtitle">Building digital experiences with purpose and precision</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-left">
+                    <div class="about-story">
+                        <p>I'm an IT student at <strong>Laguna State Polytechnic University</strong>, driven by a passion for creating digital solutions that make a real impact.</p>
+                        <p>My journey in web development began with curiosity and has evolved into a commitment to building accessible, user-centered applications that solve real-world problems.</p>
+                        <p>I believe great design is invisible—it just works. Every project I undertake is an opportunity to blend aesthetics with functionality, creating experiences that users love.</p>
+                    </div>
+                    <div class="what-i-do">
+                        <h3>What I Do</h3>
+                        <ul class="do-list">
+                            <li>Frontend Development</li>
+                            <li>UI/UX Design</li>
+                            <li>Web Accessibility</li>
+                            <li>Responsive Design</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <div class="tech-stack-card">
+                        <h3>Tech Stack</h3>
+                        <div class="tech-tags">
+                            <span>HTML5</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                            <span>Git</span>
+                            <span>Figma</span>
+                        </div>
+                    </div>
+                    <div class="goal-card">
+                        <div class="goal-badge">My Goal</div>
+                        <p>Become a full-stack developer who builds systems that empower communities and drive positive change.</p>
+                    </div>
+                    <div class="quote-card">
+                        <p class="quote-text">"Code is like humor. When you have to explain it, it's bad."</p>
+                        <p class="quote-author">— Cory House</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>02</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">Featured Work</h2>
+                <p class="section-subtitle">Selected projects that showcase my skills and passion</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-slider">
+                            <img src="images/medimoms-1.jpg.png" alt="MediMoms Project" class="slider-image active">
+                            <img src="images/medimoms-2.jpg.png" alt="MediMoms Project" class="slider-image">
+                            <img src="images/medimoms-3.png" alt="MediMoms Project" class="slider-image">
+                            <img src="images/medimoms-4.jpg.png" alt="MediMoms Project" class="slider-image">
+                            <button class="slider-btn prev" onclick="changeSlide(this, -1)">‹</button>
+                            <button class="slider-btn next" onclick="changeSlide(this, 1)">›</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">MediMoms</h3>
+                                <p class="project-role">Web Developer</p>
+                            </div>
+                            <span class="project-type">Academic Project</span>
+                        </div>
+                        <p class="project-desc">A comprehensive web-based maternal health management system for Santa Cruz, Laguna. Features role-based access control for admins and midwives across 27 barangays, managing immunization, family planning, maternal care, and senior citizen health records with Excel/PDF export capabilities.</p>
+                        <div class="project-tech">
+                            <span>Flask</span>
+                            <span>PostgreSQL</span>
+                            <span>Supabase</span>
+                            <span>SQLAlchemy</span>
+                        </div>
+                        <div class="project-buttons">
+                            <button onclick="openImageModal('medimoms')" class="btn-live">View</button>
+                            <button onclick="openInfoModal('medimoms')" class="btn-source">Info</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-slider">
+                            <img src="images/fitness-1.jpg.png" alt="Fitness Limitation Project" class="slider-image active">
+                            <img src="images/fitness-2.jpg.png" alt="Fitness Limitation Project" class="slider-image">
+                            <img src="images/fitness-3.jpg.png" alt="Fitness Limitation Project" class="slider-image">
+                            <img src="images/fitness-4.jpg.png" alt="Fitness Limitation Project" class="slider-image">
+                            <button class="slider-btn prev" onclick="changeSlide(this, -1)">‹</button>
+                            <button class="slider-btn next" onclick="changeSlide(this, 1)">›</button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <div>
+                                <h3 class="project-title">Fitness Limitation</h3>
+                                <p class="project-role">Front-End Developer</p>
+                            </div>
+                            <span class="project-type">Personal Project</span>
+                        </div>
+                        <p class="project-desc">A production-ready fitness web application with Midnight Gold design system. Features workout programs, exercise tracking with timer, nutrition planning, community feed, achievements system, and dark/light theme toggle. Built on "No VIP" philosophy - only consistency matters.</p>
+                        <div class="project-tech">
+                            <span>Flask</span>
+                            <span>MySQL</span>
+                            <span>JavaScript</span>
+                            <span>JWT Auth</span>
+                        </div>
+                        <div class="project-buttons">
+                            <button onclick="openImageModal('fitness')" class="btn-live">View</button>
+                            <button onclick="openInfoModal('fitness')" class="btn-source">Info</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>03</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">Skills & Expertise</h2>
+                <p class="section-subtitle">Constantly learning and improving my craft</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>Frontend Development</h3>
+                        <span class="skill-percent">67%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="67"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>UI/UX Design</h3>
+                        <span class="skill-percent">67%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="67"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>Web Accessibility</h3>
+                        <span class="skill-percent">48%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="48"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>SEO Fundamentals</h3>
+                        <span class="skill-percent">43%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="43"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>Version Control</h3>
+                        <span class="skill-percent">52%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="52"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <h3>Graphic Design</h3>
+                        <span class="skill-percent">72%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="72"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="skills-stats">
+                <div class="stat-card">
+                    <div class="stat-value">6+</div>
+                    <div class="stat-text">Core Skills</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">10+</div>
+                    <div class="stat-text">Technologies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">∞</div>
+                    <div class="stat-text">Learning</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline" id="timeline">
+        <div class="container timeline-container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>04</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">My Journey</h2>
+                <p class="section-subtitle">Key milestones and achievements</p>
+            </div>
+            <div class="timeline-wrapper">
+                <div class="timeline-line"></div>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-card">
+                            <h3>Fitness Limitation</h3>
+                            <p class="timeline-subtitle">Personal Project</p>
+                            <p class="timeline-desc">Created a responsive fitness tracking web application with modern design principles.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-card">
+                            <h3>MediMoms Project</h3>
+                            <p class="timeline-subtitle">Academic Project</p>
+                            <p class="timeline-desc">Developed a comprehensive maternal health management system focusing on accessibility and user experience.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2024</div>
+                        <div class="timeline-card">
+                            <h3>Started IT Journey</h3>
+                            <p class="timeline-subtitle">Education</p>
+                            <p class="timeline-desc">Began my journey in Information Technology with a passion for problem-solving and innovation.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-card">
+                            <h3>Senior High School</h3>
+                            <p class="timeline-subtitle">Education</p>
+                            <p class="timeline-desc">Completed Senior High School at Laguna Senior High School with a focus on STEM strand.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-card">
+                            <h3>Santo Angel Norte Elementary School</h3>
+                            <p class="timeline-subtitle">Education</p>
+                            <p class="timeline-desc">Completed elementary education, building the foundation for my academic journey.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-end">
+                    <p>The journey continues...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resume" id="resume">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>05</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">Resume</h2>
+                <p class="section-subtitle">Download my professional resume</p>
+            </div>
+            <div class="resume-content">
+                <div class="resume-card">
+                    <svg class="resume-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="14,2 14,8 20,8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="10,9 9,9 8,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h3>Jay Mark Del Valle</h3>
+                    <p class="resume-subtitle">Web Developer & IT Student</p>
+                    <p class="resume-desc">View or download my complete resume including education, skills, projects, and experience.</p>
+                    <a href="images/resume.pdf.pdf" download="JayMark_DelValle_Resume.pdf" class="btn-download">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="7,10 12,15 17,10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Download Resume</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-number">
+                    <span>06</span>
+                    <div class="number-line"></div>
+                </div>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let's work together on your next project</p>
+            </div>
+            <div class="contact-content">
+                <p class="contact-text">I'm currently open to opportunities and collaborations. Whether you have a project in mind or just want to connect, feel free to reach out!</p>
+                <div class="contact-grid">
+                    <a href="mailto:jaymarkdelvalle42@gmail.com" class="contact-card">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Email</span>
+                    </a>
+                    <a href="https://github.com/jm42-cyber" target="_blank" class="contact-card">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://facebook.com/https.JMDV" target="_blank" class="contact-card">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">JMDV</div>
+                    <p class="footer-tagline">Building digital experiences with purpose and precision</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="mailto:jaymarkdelvalle42@gmail.com">Email</a></li>
+                            <li><a href="https://github.com/jm42-cyber" target="_blank">GitHub</a></li>
+                            <li><a href="https://facebook.com/https.JMDV" target="_blank">Facebook</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Jay Mark Del Valle. All rights reserved.</p>
+                <p class="footer-location">Laguna, Philippines</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image View Modals -->
+    <div id="image-modal" class="modal">
+        <button class="modal-close" onclick="closeModals()">&times;</button>
+        <div class="modal-slider-container">
+            <button class="modal-nav prev" onclick="changeImage(-1)">‹</button>
+            <img id="modal-image" src="" alt="Project Image">
+            <button class="modal-nav next" onclick="changeImage(1)">›</button>
+        </div>
+    </div>
+
+    <!-- Info Modals -->
+    <div id="info-modal-medimoms" class="modal info-modal">
+        <div class="modal-content-info">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h2>MediMoms - Maternal Health Management System</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Project Type</h3>
+                    <p>Academic Project</p>
+                </div>
+                <div class="info-item">
+                    <h3>Role</h3>
+                    <p>Full Stack Web Developer</p>
+                </div>
+                <div class="info-item">
+                    <h3>Duration</h3>
+                    <p>2024 - 2025</p>
+                </div>
+                <div class="info-item">
+                    <h3>Technologies</h3>
+                    <p>Flask, PostgreSQL, Supabase, SQLAlchemy, HTML/CSS, JavaScript</p>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Description</h3>
+                    <p>A comprehensive web-based maternal health management system for Santa Cruz, Laguna. The system manages health records across 27 barangays with role-based access control for administrators and midwives.</p>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>Role-based access control (Admin & Midwife roles)</li>
+                        <li>Multi-barangay management (up to 3 barangays per midwife)</li>
+                        <li>Four health programs: Immunization, Family Planning, Maternal Care, Senior Citizen Care</li>
+                        <li>Excel and PDF export functionality</li>
+                        <li>Comprehensive audit logging system</li>
+                        <li>Secure authentication with email verification</li>
+                        <li>Cloud database powered by Supabase (PostgreSQL)</li>
+                    </ul>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Impact</h3>
+                    <p>Developed for the Rural Health Unit of Santa Cruz, Laguna to improve health record management and accessibility across all 27 barangays, enabling better healthcare delivery and data-driven decision making.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="info-modal-fitness" class="modal info-modal">
+        <div class="modal-content-info">
+            <button class="modal-close" onclick="closeModals()">&times;</button>
+            <h2>Fitness Limitation - "No VIP" Fitness Platform</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Project Type</h3>
+                    <p>Personal Project</p>
+                </div>
+                <div class="info-item">
+                    <h3>Role</h3>
+                    <p>Full Stack Developer & Designer</p>
+                </div>
+                <div class="info-item">
+                    <h3>Duration</h3>
+                    <p>2023 - Present</p>
+                </div>
+                <div class="info-item">
+                    <h3>Technologies</h3>
+                    <p>Flask, MySQL, JavaScript, JWT Authentication, Bcrypt</p>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Description</h3>
+                    <p>A production-ready fitness web application built with the Midnight Gold design system. The platform emphasizes fairness and consistency with its "No VIP" philosophy - where progress is earned through effort, not shortcuts.</p>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>10+ workout programs from beginner to advanced levels</li>
+                        <li>Exercise tracking with built-in timer system</li>
+                        <li>Nutrition planning and calorie tracking</li>
+                        <li>Community feed with posts, comments, and reactions</li>
+                        <li>Achievement and badge system</li>
+                        <li>Dark/Light theme toggle with persistence</li>
+                        <li>Profile management with progress tracking</li>
+                        <li>Secure JWT authentication with OTP verification</li>
+                    </ul>
+                </div>
+                <div class="info-item full-width">
+                    <h3>Design Philosophy</h3>
+                    <p>Black represents isolation, discipline, and struggle. Gold represents earned progress, effort, and value. The Midnight Gold design system embodies the principle that there are no shortcuts - only consistency and hard work lead to results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="modal-functions.js"></script>
+</body>
+</html>
