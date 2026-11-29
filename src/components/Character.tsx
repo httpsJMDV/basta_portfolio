@@ -11,16 +11,30 @@ const ECHO_RGB: Record<Echo, [number, number, number]> = {
 }
 const ORDER = Object.keys(poses) as Pose[]
 
+interface Props {
+  pose: Pose
+  /** Colour of the offset silhouette behind the art. */
+  echo: Echo
+  /** 'height' = every pose is as tall as the box (wide poses run off one side). Default 'contain'. */
+  fit?: 'contain' | 'height'
+  /** Side a too-wide pose sticks to. Default 'center'. */
+  anchor?: 'left' | 'center' | 'right'
+  /** Mirror the art so the character faces the other way. */
+  flip?: boolean
+}
+
 /**
- * The character beside the menu. With WebGL it's drawn in 3D (depth-map parallax with a moving camera);
+ * A character. With WebGL it's drawn in 3D (depth-map parallax with a moving camera);
  * otherwise, or when the visitor prefers reduced motion, the flat pictures are used.
- * `echo` is the colour of the offset silhouette behind the art.
  */
-export const Character = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function Character(props, ref) {
+export const Character = forwardRef<HTMLDivElement, Props>(function Character(props, ref) {
   return webglOK && motionOK ? <DepthCharacter {...props} ref={ref} /> : <FlatCharacter {...props} ref={ref} />
 })
 
-const DepthCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function DepthCharacter({ pose, echo }, ref) {
+const DepthCharacter = forwardRef<HTMLDivElement, Props>(function DepthCharacter(
+  { pose, echo, fit = 'contain', anchor = 'center', flip = false },
+  ref,
+) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const renderer = useRef<DepthRenderer | null>(null)
   const shown = useRef<Pose>(pose)
@@ -28,13 +42,13 @@ const DepthCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(fu
 
   useEffect(() => {
     const sources = Object.fromEntries(ORDER.map((p) => [p, { image: poses[p], depth: depthMaps[p] }]))
-    renderer.current = createDepthRenderer(canvas.current!, sources, shown.current, ECHO_RGB[echo])
+    renderer.current = createDepthRenderer(canvas.current!, sources, shown.current, { echo: ECHO_RGB[echo], fit, anchor, flip })
     return () => {
       swap.current?.kill()
       renderer.current?.destroy()
       renderer.current = null
     }
-  }, [echo])
+  }, [echo, fit, anchor, flip])
 
   // Cut-in: slip out, swap the pose while hidden, slide back in while the camera whips sideways.
   useEffect(() => {
@@ -64,7 +78,7 @@ const DepthCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(fu
   )
 })
 
-const FlatCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function FlatCharacter({ pose, echo }, ref) {
+const FlatCharacter = forwardRef<HTMLDivElement, Props>(function FlatCharacter({ pose, echo, flip = false }, ref) {
   const imgs = useRef<Partial<Record<Pose, HTMLImageElement | null>>>({})
   const shown = useRef<Pose>(pose)
 
@@ -96,7 +110,7 @@ const FlatCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(fun
   }, [pose])
 
   return (
-    <div ref={ref} className={`character character--echo-${echo}`} aria-hidden="true">
+    <div ref={ref} className={`character character--echo-${echo} ${flip ? 'character--flip' : ''}`} aria-hidden="true">
       {ORDER.map((name) => (
         <img
           key={name}

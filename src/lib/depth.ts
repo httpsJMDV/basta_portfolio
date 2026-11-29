@@ -14,13 +14,26 @@ export interface DepthRenderer {
   destroy(): void
 }
 
+export interface DepthOptions {
+  /** Colour of the offset silhouette behind the art (0..1 RGB). */
+  echo: [number, number, number]
+  /** 'contain': whole picture fits the box. 'height': picture fills the box height; wide poses overflow sideways. */
+  fit: 'contain' | 'height'
+  /** Which side a too-wide picture sticks to (the other side runs off the box). */
+  anchor: 'left' | 'center' | 'right'
+  /** Mirror the art (so a character can face the other way). */
+  flip: boolean
+}
+
 const VERT = `
 attribute vec2 aPos;
 uniform vec4 uRect;
 uniform float uPad;
+uniform float uFlip;
 varying vec2 vUv;
 void main() {
   vUv = mix(vec2(-uPad), vec2(1.0 + uPad), aPos);
+  vUv.x = mix(vUv.x, 1.0 - vUv.x, uFlip);
   gl_Position = vec4(mix(uRect.xy, uRect.zw, aPos), 0.0, 1.0);
 }`
 
@@ -64,7 +77,7 @@ export function createDepthRenderer(
   canvas: HTMLCanvasElement,
   sources: Record<string, DepthSource>,
   first: string,
-  echoColor: [number, number, number],
+  opts: DepthOptions,
 ): DepthRenderer | null {
   const gl2 = canvas.getContext('webgl2', { premultipliedAlpha: true, alpha: true, antialias: false })
   const gl = (gl2 ?? canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false })) as
@@ -90,7 +103,8 @@ export function createDepthRenderer(
   const uEcho = u('uEcho')
   gl.uniform1i(u('uImage'), 0)
   gl.uniform1i(u('uDepth'), 1)
-  gl.uniform3f(u('uEchoColor'), ...echoColor)
+  gl.uniform3f(u('uEchoColor'), ...opts.echo)
+  gl.uniform1f(u('uFlip'), opts.flip ? 1 : 0)
   gl.uniform1f(uPad, PAD)
   gl.clearColor(0, 0, 0, 0)
 
@@ -141,27 +155,28 @@ export function createDepthRenderer(
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (!tex) return
 
-    // Fit the picture inside the canvas, standing on the bottom edge ("contain", bottom centre).
+    // Place the picture standing on the bottom edge of the canvas (clip space: -1..1).
     const ca = canvas.width / canvas.height
     const ia = tex.w / tex.h
-    let x0: number, x1: number, y1: number
-    const y0 = -1
-    if (ia > ca) {
-      x0 = -1
-      x1 = 1
-      y1 = -1 + (2 * ca) / ia
-    } else {
-      const w = (2 * ia) / ca
-      x0 = -w / 2
-      x1 = w / 2
-      y1 = 1
+    let w = (2 * ia) / ca // width when the picture fills the full height
+    let h = 2
+    if (opts.fit === 'contain' && w > 2) {
+      h = (2 * ca) / ia
+      w = 2
     }
-    const imgWpx = ((x1 - x0) / 2) * canvas.width
-    const imgHpx = ((y1 - y0) / 2) * canvas.height
-    const dx = (x1 - x0) * PAD
-    const dy = (y1 - y0) * PAD
+    const y0 = -1
+    const y1 = -1 + h
+    let x0 = -w / 2
+    if (w > 2 && opts.anchor === 'left') x0 = -1
+    if (w > 2 && opts.anchor === 'right') x0 = 1 - w
+    const x1 = x0 + w
+    const imgWpx = (w / 2) * canvas.width
+    const imgHpx = (h / 2) * canvas.height
+    const dx = w * PAD
+    const dy = h * PAD
     gl.uniform4f(uRect, x0 - dx, y0 - dy, x1 + dx, y1 + dy)
-    gl.uniform2f(uEcho, (16 * dpr) / imgWpx, (-10 * dpr) / imgHpx)
+    // Echo sits 16px right and 10px down on screen (mirrored art means mirrored x in picture space).
+    gl.uniform2f(uEcho, ((opts.flip ? -16 : 16) * dpr) / imgWpx, (-10 * dpr) / imgHpx)
 
     // Camera: slow drift + lean toward the mouse + a sideways whip that fades out.
     const t = (now - start) / 1000

@@ -5,6 +5,7 @@ import '@fontsource/archivo/400.css'
 import '@fontsource/archivo/500.css'
 import '@fontsource/archivo/700.css'
 import './styles/global.css'
+import './styles/sections.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

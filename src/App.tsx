@@ -60,6 +60,17 @@ export default function App() {
     [go],
   )
 
+  // Tabs / left-right arrows on a section page.
+  const navigate = useCallback(
+    (id: SectionId) => {
+      if (busy.current) return
+      sfx.move()
+      setLastSection(id)
+      go(id)
+    },
+    [go],
+  )
+
   const back = useCallback(() => {
     if (busy.current) return
     sfx.back()
@@ -82,7 +93,7 @@ export default function App() {
     <div className="app">
       {screen === 'title' && <TitleScreen onStart={start} />}
       {screen === 'menu' && <MenuScreen initial={lastSection} onSelect={open} />}
-      {screen !== 'title' && screen !== 'menu' && <SectionScreen key={screen} id={screen} />}
+      {screen !== 'title' && screen !== 'menu' && <SectionScreen key={screen} id={screen} onNavigate={navigate} />}
       {screen !== 'title' && <Hud showBack={screen !== 'menu'} onBack={back} />}
       <div className="wipe" ref={wipe} aria-hidden="true">
         <span className="wipe__ink" />

@@ -42,6 +42,7 @@ export const quests: Quest[] = [
     ],
     stack: ['React', 'TypeScript', 'Laravel', 'Flutter', 'Cloudflare'],
     links: [{ label: 'Visit loved-it.shop', href: 'https://loved-it.shop' }],
+    images: [1, 2, 3].map((n) => asset(`images/lovedit-${n}.webp`)),
   },
   {
     id: 'plantifier',
@@ -50,6 +51,11 @@ export const quests: Quest[] = [
     status: 'school',
     year: '2026',
     summary: 'A plant workspace built with a team and presented in October 2026.',
+    points: [
+      'Laravel back end with a React and TypeScript front end',
+      'Live updates pushed to the browser with Laravel Echo',
+      'Built and presented as a team project',
+    ],
     stack: ['Laravel', 'React', 'TypeScript', 'Tailwind CSS', 'Laravel Echo'],
   },
   {
@@ -73,7 +79,13 @@ export const quests: Quest[] = [
     title: "Kuya Lito's Barbershop",
     tier: 'main',
     status: 'in-progress',
+    year: '2026',
     summary: 'A website for a barbershop, with a classic, premium look.',
+    points: [
+      'Reusable Blade components styled with Tailwind CSS v4',
+      'Scroll and entrance animations with AOS and GSAP',
+      'Its own colour system: deep maroon, charcoal and brass',
+    ],
     stack: ['Laravel', 'Blade', 'Tailwind CSS', 'Alpine.js', 'GSAP'],
   },
   {
@@ -81,7 +93,13 @@ export const quests: Quest[] = [
     title: 'Hologram Glitch Band',
     tier: 'side',
     status: 'prototype',
+    year: '2026',
     summary: 'Show both hands to the webcam and a glowing ribbon stretches between your fingertips, rippling as you move.',
+    points: [
+      'Tracks both hands in real time with MediaPipe',
+      "The ribbon's corners lock onto the thumb and index fingertips",
+      'Falls back to a one-hand effect when only one hand is visible',
+    ],
     stack: ['Python', 'OpenCV', 'MediaPipe'],
   },
   {
@@ -89,7 +107,12 @@ export const quests: Quest[] = [
     title: 'Smoke & Fire Detector',
     tier: 'side',
     status: 'in-progress',
+    year: '2026',
     summary: 'Webcam smoke and fire detection using classic computer vision, no machine-learning model. Step 1 of 4 is done.',
+    points: [
+      "Layered colour, motion and persistence checks, so one noisy frame can't set off an alarm",
+      'A calibration view that shows exactly what the detector sees',
+    ],
     stack: ['Python', 'OpenCV', 'NumPy'],
   },
   {
@@ -97,7 +120,13 @@ export const quests: Quest[] = [
     title: 'ReviewHub',
     tier: 'side',
     status: 'prototype',
+    year: '2026',
     summary: 'Turns study notes and PDFs into reviewers, flashcards and practice exams using AI.',
+    points: [
+      'Upload a PDF or paste notes to generate a reviewer',
+      'Flashcards and practice exams from the same material',
+      'Easy, medium or hard, to match the grade level',
+    ],
     stack: ['Node.js', 'Express', 'MySQL', 'Groq'],
   },
   {
@@ -105,7 +134,9 @@ export const quests: Quest[] = [
     title: 'Nexora Technologies',
     tier: 'side',
     status: 'school',
+    year: '2026',
     summary: 'A company profile website, made for a client-server technologies course.',
+    points: ['Made for ITST 302, Client-Server Technologies', 'Laravel 11 with Blade templates and Tailwind CSS'],
     stack: ['Laravel', 'Blade', 'Tailwind CSS'],
   },
   {
@@ -113,6 +144,12 @@ export const quests: Quest[] = [
     title: 'Fitness Limitation',
     tier: 'side',
     status: 'personal',
+    year: '2025–now',
+    points: [
+      'Workout programs from beginner to advanced, with an exercise timer',
+      'Nutrition planning, a community feed and achievements',
+      'Dark and light themes, sign-in with JWT and OTP',
+    ],
     summary:
       'A fitness web app with workout programs, an exercise timer, nutrition planning and a community feed. The idea: no VIP, only consistency counts.',
     stack: ['Flask', 'MySQL', 'JavaScript', 'JWT'],

@@ -4,6 +4,7 @@ import { menu, type SectionId } from '../content/menu'
 import { profile } from '../content/profile'
 import { Character } from '../components/Character'
 import { sfx } from '../lib/sfx'
+import { bgm } from '../lib/music'
 import { dur, motionOK } from '../lib/motion'
 
 /** How far the active item (and its gold bar) leans, in degrees. */
@@ -127,6 +128,9 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
     }
   }, [])
 
+  // Music starts here, once the menu has loaded (never on the title screen).
+  useEffect(() => bgm.start(), [])
+
   useLayoutEffect(() => {
     placeBar(active, true)
     highlight(active, null)
@@ -192,7 +196,7 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
         <span className="menu__monogram">{profile.tag}</span>
       </div>
       <div className="menu__stage" ref={stage}>
-        <Character ref={char} pose={menu[active].pose} echo="paper" />
+        <Character ref={char} pose={menu[active].pose} echo="paper" fit="height" anchor="right" />
       </div>
 
       <nav className="menu__nav" aria-label="Main menu">
