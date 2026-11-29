@@ -1,6 +1,7 @@
 // Your projects ("quests"). Add, remove or reorder entries here.
 // tier: 'main' = the ones you want people to see first, 'side' = smaller or experimental.
 // status is shown as a label, so be honest: unfinished is fine.
+import { asset } from '../lib/asset'
 
 export type Status = 'live' | 'school' | 'personal' | 'prototype' | 'in-progress'
 
@@ -65,7 +66,7 @@ export const quests: Quest[] = [
       'Excel and PDF export, audit log',
     ],
     stack: ['Python', 'Tkinter', 'Flask', 'Supabase', 'React', 'Laravel', 'Flutter'],
-    images: ['/images/medimoms-1.png', '/images/medimoms-2.png', '/images/medimoms-3.png', '/images/medimoms-4.png'],
+    images: [1, 2, 3, 4].map((n) => asset(`images/medimoms-${n}.png`)),
   },
   {
     id: 'barber',
@@ -115,6 +116,6 @@ export const quests: Quest[] = [
     summary:
       'A fitness web app with workout programs, an exercise timer, nutrition planning and a community feed. The idea: no VIP, only consistency counts.',
     stack: ['Flask', 'MySQL', 'JavaScript', 'JWT'],
-    images: ['/images/fitness-1.png', '/images/fitness-2.png', '/images/fitness-3.png', '/images/fitness-4.png'],
+    images: [1, 2, 3, 4].map((n) => asset(`images/fitness-${n}.png`)),
   },
 ]

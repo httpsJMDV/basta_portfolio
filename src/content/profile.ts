@@ -1,4 +1,5 @@
 // Everything about you lives here. Edit this file to change the text on the site.
+import { asset } from '../lib/asset'
 
 export const profile = {
   name: 'Jay Mark Del Valle',
@@ -8,8 +9,8 @@ export const profile = {
   role: 'IT Student · Web & Mobile Developer',
   school: 'Laguna State Polytechnic University',
   location: 'Laguna, Philippines',
-  photo: '/images/profile.jpg',
-  resume: '/resume.pdf',
+  photo: asset('images/profile.jpg'),
+  resume: asset('resume.pdf'),
   about: [
     "I'm an IT student at Laguna State Polytechnic University. I build web and mobile apps from end to end: the database, the API, the screens people tap on.",
     'Most of what I know I learned by building. Some projects shipped, some are still half done, and every one taught me something the last one didn\'t.',
