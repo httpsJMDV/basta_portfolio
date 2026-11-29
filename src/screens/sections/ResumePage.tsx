@@ -1,15 +1,11 @@
 import { education, experience, profile, schoolSkills, topSkills } from '../../content/profile'
+import { ResumeViewer } from '../../components/ResumeViewer'
 
 export function ResumePage() {
   return (
     <div className="rs">
       <div className="rs__doc">
-        <div className="rs__bar">
-          <span className="eyebrow">JayMark_DelValle_Resume.pdf</span>
-          <span className="rs__meta">PDF · 3 pages</span>
-        </div>
-        <iframe className="rs__frame" src={`${profile.resume}#view=FitH`} title="Resume preview" loading="lazy" />
-        <p className="rs__mobile">The preview works best on a computer. Use the buttons to open or save the PDF.</p>
+        <ResumeViewer src={profile.resume} fileName="JayMark_DelValle_Resume.pdf" />
       </div>
 
       <aside className="rs__side">

@@ -15,12 +15,7 @@ function element() {
     audio.volume = 0
     audio.hidden = true
     document.body.appendChild(audio)
-    // Pause while the tab is hidden, pick up again when it's back.
-    document.addEventListener('visibilitychange', () => {
-      if (!audio || !started || muted) return
-      if (document.hidden) audio.pause()
-      else void audio.play().catch(() => {})
-    })
+    // Keeps playing in a background browser tab too; only the Music button stops it.
   }
   return audio
 }

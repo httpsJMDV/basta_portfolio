@@ -953,59 +953,212 @@
   text-align: right;
 }
 
-/* Masonry columns, so short cards don't leave holes next to tall ones. */
-.sk__groups {
-  columns: 3 250px;
-  column-gap: 1rem;
+/* ---------- Ability menu (skill areas + skill tiles) ---------- */
+.ab {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
 }
 
-.sk__group {
-  break-inside: avoid;
-  margin: 0 0 1rem;
-  padding: 1.2rem 1.3rem;
+.ab__cats {
+  position: sticky;
+  top: 4.5rem;
+  display: grid;
+  gap: 0.3rem;
 }
 
-.sk__group header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin-bottom: 0.6rem;
+.ab__cat {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem 0.6rem 0.75rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: #fffdf8;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
 }
 
-.sk__group h2 {
-  margin: 0;
+.ab__cat:hover {
+  border-left-color: var(--gold);
+  transform: translateX(3px);
+}
+
+.ab__cat-num {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.ab__cat-name {
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.35rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
-.sk__group header span {
-  font-size: 0.75rem;
+.ab__cat-count {
+  min-width: 1.6rem;
+  padding: 0.12rem 0.3rem;
+  border: 1px solid var(--rule);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ab__cat.is-active {
+  background: var(--ink);
+  border-left-color: var(--gold);
+  color: var(--paper);
+  transform: translateX(6px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+}
+
+.ab__cat.is-active .ab__cat-num {
+  color: var(--gold);
+}
+
+.ab__cat.is-active .ab__cat-count {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.ab__panel {
+  min-width: 0;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  background: #fffdf8;
+}
+
+.ab__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 3px solid var(--gold);
+}
+
+.ab__head h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ab__head p {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(246, 243, 236, 0.7);
+}
+
+.ab__meta {
+  flex-shrink: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ab__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.75rem;
+  padding: 1.1rem;
+}
+
+.ab__tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem 0.95rem;
+  background: var(--paper);
+  border: 1px solid rgba(22, 20, 15, 0.18);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: transform 0.18s, background 0.18s;
+}
+
+.ab__tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.ab__tile:hover {
+  transform: translateY(-3px);
+  background: #fffdf8;
+}
+
+.ab__tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.ab__tile h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.pips {
+  display: flex;
+  gap: 3px;
+  padding-top: 0.3rem;
+}
+
+.pips i {
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  border: 1.5px solid rgba(22, 20, 15, 0.3);
+}
+
+.pips i.is-on {
+  background: var(--gold);
+  border-color: var(--ink);
+}
+
+.ab__count {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.ab__count--core {
   color: var(--ink-2);
 }
 
-.sk__group ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sk__group li {
+.ab__where {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--rule);
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
 }
 
-.sk__name {
+.ab__where span {
+  padding: 0.18rem 0.45rem;
+  background: var(--paper-2);
+  font-size: 0.7rem;
   font-weight: 600;
-}
-
-.sk__where {
-  font-size: 0.75rem;
-  color: var(--gold-deep);
 }
 
 /* =========================================================
@@ -1141,39 +1294,244 @@
 .rs__doc {
   position: sticky;
   top: 4.5rem;
+}
+
+/* ---------- Themed PDF viewer ---------- */
+.pv {
   border: 2px solid var(--ink);
   box-shadow: 8px 8px 0 var(--gold);
-  background: #fffdf8;
+  background: var(--ink);
 }
 
-.rs__bar {
-  display: flex;
-  justify-content: space-between;
+.pv__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 1rem;
-  padding: 0.7rem 1rem 0.1rem;
-  border-bottom: 2px solid var(--ink);
+  padding: 0.55rem 0.7rem 0.55rem 0.9rem;
+  color: var(--paper);
+  border-bottom: 3px solid var(--gold);
 }
 
-.rs__meta {
-  margin-bottom: 0.6rem;
+.pv__file {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.pv__badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.45rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  clip-path: polygon(0.25rem 0, 100% 0, calc(100% - 0.25rem) 100%, 0 100%);
+}
+
+.pv__name {
+  overflow: hidden;
   font-size: 0.72rem;
-  color: var(--ink-2);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.rs__frame {
+.pv__pager,
+.pv__zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pv__count {
+  min-width: 4.4rem;
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgba(246, 243, 236, 0.7);
+}
+
+.pv__count b {
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.pv__zoom .pv__count {
+  min-width: 3.2rem;
+}
+
+.pv__btn {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid rgba(246, 243, 236, 0.35);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.pv__btn:hover:not(:disabled) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.pv__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pv__chev {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  rotate: 45deg;
+  translate: -1px 0;
+}
+
+.pv__chev--left {
+  rotate: -135deg;
+  translate: 1px 0;
+}
+
+/* Thumbnail rail on the left, the "desk" the page sits on to its right.
+   Height is chosen so the whole page is visible on first view, under the page header. */
+.pv__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.pv__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(440px, calc(100vh - 420px), 760px);
+  overflow: hidden;
+  background: repeating-linear-gradient(-60deg, transparent 0 22px, rgba(22, 20, 15, 0.05) 22px 23px), var(--paper-2);
+}
+
+.pv__stage.is-zoomed {
+  place-items: start center;
+  overflow: auto;
+}
+
+.pv__sheet {
+  position: relative;
+  margin: 20px;
+  line-height: 0;
+}
+
+.pv__page {
+  display: block;
+  background: #fff;
+  outline: 1.5px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--gold);
+}
+
+.pv__pagetag {
+  position: absolute;
+  top: -0.6rem;
+  left: -0.6rem;
+  padding: 0.3rem 0.45rem 0.25rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.pv__state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.pv__state p {
+  margin: 0;
+}
+
+.pv__loader {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.pv__loader i {
+  width: 0.55rem;
+  height: 1.1rem;
+  background: var(--gold);
+  clip-path: polygon(30% 0, 100% 0, 70% 100%, 0 100%);
+  animation: chevron 0.9s ease-in-out infinite;
+}
+
+.pv__loader i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.pv__loader i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.pv__thumbs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem 0.6rem;
+  border-right: 3px solid var(--gold);
+}
+
+.pv__thumb {
+  position: relative;
+  width: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+.pv__thumb img {
   display: block;
   width: 100%;
-  height: 74vh;
-  border: 0;
-  background: var(--paper-2);
+  background: #fff;
 }
 
-.rs__mobile {
-  display: none;
-  margin: 0;
-  padding: 1rem;
-  color: var(--ink-2);
+.pv__thumb span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.1rem 0.3rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 0.7rem;
+}
+
+.pv__thumb:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.pv__thumb.is-active {
+  opacity: 1;
+  border-color: var(--gold);
 }
 
 .rs__side {
@@ -1361,6 +1719,7 @@
   }
   .pf-about,
   .sk__focus,
+  .ab,
   .qp__grid,
   .qp__facts,
   .sk__top,
@@ -1380,16 +1739,52 @@
   .rs__doc {
     position: static;
   }
+  /* Skill areas become a swipeable row of tabs. */
+  .ab__cats {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ab__cats .eyebrow {
+    display: none;
+  }
+  .ab__cat {
+    flex-shrink: 0;
+  }
+  .ab__cat.is-active {
+    transform: none;
+  }
+  .ab__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .qp__detail {
     padding: 1.75rem 0 0;
     border-left: 0;
     border-top: 2px solid var(--ink);
   }
-  .rs__frame {
-    display: none;
+  .pv__bar {
+    grid-template-columns: 1fr auto;
   }
-  .rs__mobile {
-    display: block;
+  .pv__file {
+    grid-column: 1 / -1;
+  }
+  .pv__body {
+    grid-template-columns: 1fr;
+  }
+  .pv__thumbs {
+    order: 2;
+    flex-direction: row;
+    border-right: 0;
+    border-top: 3px solid var(--gold);
+  }
+  .pv__stage {
+    height: 62vh;
+  }
+  /* The "now playing" label would sit on top of page content on phones. */
+  .hud__track {
+    display: none;
   }
   .jr__year {
     grid-template-columns: 4.2rem minmax(0, 1fr);
