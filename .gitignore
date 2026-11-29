@@ -5,3 +5,6 @@ dist
 
 # The old 2025 site, kept here only for reference (it still lives in the basta_portfolio repo)
 _old-site/
+
+# Original character art (full size, before cut-out); the site uses public/character/*.webp
+_art-source/

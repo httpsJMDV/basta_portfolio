@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { profile } from '../content/profile'
 import { Character } from '../components/Character'
+import { titlePose } from '../content/character'
 import { dur, motionOK } from '../lib/motion'
 
 const IGNORED_KEYS = new Set(['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'])
@@ -54,7 +55,7 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
         <span className="title__mask"><span className="title__line">{profile.firstName}</span></span>
         <span className="title__mask title__mask--offset"><span className="title__line">{profile.lastName}</span></span>
       </h1>
-      <Character />
+      <Character pose={titlePose} />
       <button className="title__start" onClick={onStart}>
         <span className="title__start-text title__start-text--keys">Press any key</span>
         <span className="title__start-text title__start-text--touch">Tap to start</span>

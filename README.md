@@ -17,9 +17,10 @@ All the text lives in `src/content/`:
 
 - `profile.ts`: about me, skills, journey, contact links
 - `projects.ts`: the project list ("quests") and each one's status
-- `menu.ts`: the main menu items
+- `menu.ts`: the main menu items, and which character pose each one shows
+- `character.ts`: the list of character poses
 
-Images go in `public/images/`.
+Project images go in `public/images/`. Character poses are see-through WebP files in `public/character/`.
 
 ## Controls
 

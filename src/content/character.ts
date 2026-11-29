@@ -1,8 +1,19 @@
-// Put the character PNG (see-through background) in public/character/,
-// then set this to asset('character/idle.png') (import asset from '../lib/asset').
-// Leave it as null to show the placeholder silhouette.
-export const characterArt: string | null = null
+import { asset } from '../lib/asset'
 
-// If the art needs a credit (some free packs ask for one), write it here,
-// e.g. 'Character art by 4cher (4cher.itch.io)'. It shows small on the Profile page.
+// Character poses (see-through WebP files in public/character/).
+// To add one: drop the file in that folder and add a line here.
+export const poses = {
+  'guy-reach': asset('character/guy-reach.webp'),
+  'guy-arms': asset('character/guy-arms.webp'),
+  'girl-pocket': asset('character/girl-pocket.webp'),
+  'girl-wave': asset('character/girl-wave.webp'),
+}
+
+export type Pose = keyof typeof poses
+
+/** Pose on the title screen. Each menu item picks its own pose in menu.ts. */
+export const titlePose: Pose = 'guy-reach'
+
+// If the art ever needs a credit, write it here, e.g. 'Character art by …'.
+// It shows small on the Profile page.
 export const characterCredit: string | null = null

@@ -192,7 +192,7 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
         <span className="menu__monogram">{profile.tag}</span>
       </div>
       <div className="menu__stage" ref={stage}>
-        <Character ref={char} />
+        <Character ref={char} pose={menu[active].pose} />
       </div>
 
       <nav className="menu__nav" aria-label="Main menu">
