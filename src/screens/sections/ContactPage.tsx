@@ -40,7 +40,7 @@ export function ContactPage() {
             <span className="ct__arrow" aria-hidden="true" />
           </a>
         ))}
-        <a className="ct__card" href={profile.resume} download="JayMark_DelValle_Resume.pdf">
+        <a className="ct__card ct__card--wide" href={profile.resume} download="JayMark_DelValle_Resume.pdf">
           <span className="eyebrow">Resume</span>
           <strong>Download the PDF</strong>
           <span className="ct__note">Education, skills and projects</span>
@@ -61,6 +61,10 @@ export function ContactPage() {
           <div>
             <dt>Status</dt>
             <dd>{profile.status}</dd>
+          </div>
+          <div>
+            <dt>Work setup</dt>
+            <dd>{profile.workSetup}</dd>
           </div>
         </dl>
         <div>

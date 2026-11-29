@@ -1,4 +1,4 @@
-import { skills } from '../../content/profile'
+import { schoolSkills, skills, topSkills } from '../../content/profile'
 import { quests } from '../../content/projects'
 
 // Which projects used each skill (matched against the stacks in projects.ts).
@@ -15,6 +15,30 @@ const totalTools = skills.reduce((n, g) => n + g.items.length, 0)
 export function SkillsPage() {
   return (
     <div className="sk">
+      <section className="sk__focus">
+        <div className="panel panel--ink">
+          <h2 className="eyebrow">Main focus</h2>
+          <ol className="focus">
+            {topSkills.map((s, i) => (
+              <li key={s}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {s}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="panel">
+          <h2 className="eyebrow">Built up at LSPU</h2>
+          <p className="chips">
+            {schoolSkills.map((s) => (
+              <span key={s} className="chip chip--big">
+                {s}
+              </span>
+            ))}
+          </p>
+        </div>
+      </section>
+
       <section className="sk__top">
         <div className="stat-grid stat-grid--3">
           <div className="stat">

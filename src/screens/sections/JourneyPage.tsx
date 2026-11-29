@@ -31,8 +31,14 @@ export function JourneyPage() {
           <h2 className="eyebrow">At a glance</h2>
           <dl className="kv kv--tight">
             <div>
-              <dt>In IT since</dt>
-              <dd>{profile.since}</dd>
+              <dt>Now</dt>
+              <dd>
+                {profile.yearLevel}, {profile.degree}
+              </dd>
+            </div>
+            <div>
+              <dt>Expected</dt>
+              <dd>Graduating in 2028</dd>
             </div>
             <div>
               <dt>Projects</dt>
@@ -43,8 +49,10 @@ export function JourneyPage() {
               <dd>{quests.filter((q) => q.status === 'live').map((q) => q.title).join(', ')}</dd>
             </div>
             <div>
-              <dt>Studying</dt>
-              <dd>{profile.school}</dd>
+              <dt>School</dt>
+              <dd>
+                {profile.school}, {profile.campus}
+              </dd>
             </div>
           </dl>
         </div>

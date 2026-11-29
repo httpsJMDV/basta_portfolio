@@ -1,8 +1,4 @@
-import { journey, profile, skills } from '../../content/profile'
-
-const education = journey.filter((j) => j.kind === 'Education')
-const design = skills.find((g) => g.group === 'Design')!.items.map((i) => i.name)
-const core = ['React', 'TypeScript', 'Laravel (PHP)', 'Flutter (Dart)', 'MySQL', 'Git & GitHub']
+import { education, experience, profile, schoolSkills, topSkills } from '../../content/profile'
 
 export function ResumePage() {
   return (
@@ -19,10 +15,10 @@ export function ResumePage() {
       <aside className="rs__side">
         <div className="panel">
           <h2 className="rs__name">{profile.name}</h2>
-          <p className="rs__role">Web Developer · IT Student</p>
+          <p className="rs__role">Web Developer · {profile.yearLevel} BS IT</p>
           <p className="rs__summary">
-            Information Technology student with a strong base in coding and growing skills in web development and graphic design.
-            Builds user-focused apps through school and personal projects.
+            {profile.yearLevel[0].toUpperCase() + profile.yearLevel.slice(1)} BS Information Technology student at {profile.school} ({profile.campus}), with a
+            strong base in coding and growing skills in web development, AI and graphic design.
           </p>
           <div className="actions actions--stack">
             <a className="btn btn--gold" href={profile.resume} download="JayMark_DelValle_Resume.pdf">
@@ -35,14 +31,16 @@ export function ResumePage() {
         </div>
 
         <div className="panel">
-          <h2 className="eyebrow">Education</h2>
+          <h2 className="eyebrow">Experience</h2>
           <ul className="edu">
-            {education.map((e) => (
-              <li key={e.title}>
-                <span className="edu__year">{e.year}</span>
+            {experience.map((x) => (
+              <li key={x.org}>
+                <span className="edu__year">{x.year}</span>
                 <div>
-                  <strong>{e.title.replace('Started IT at LSPU', profile.school)}</strong>
-                  <span>{e.note}</span>
+                  <strong>
+                    {x.role}, {x.org}
+                  </strong>
+                  <span>{x.when}</span>
                 </div>
               </li>
             ))}
@@ -50,9 +48,26 @@ export function ResumePage() {
         </div>
 
         <div className="panel">
-          <h2 className="eyebrow">Core skills</h2>
+          <h2 className="eyebrow">Education</h2>
+          <ul className="edu">
+            {education.map((e) => (
+              <li key={e.school}>
+                <span className="edu__year">{e.years.slice(0, 4)}</span>
+                <div>
+                  <strong>{e.school}</strong>
+                  <span>
+                    {e.years} · {e.detail}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="panel">
+          <h2 className="eyebrow">Skills</h2>
           <p className="chips">
-            {[...core, ...design].map((s) => (
+            {[...new Set([...topSkills, ...schoolSkills])].map((s) => (
               <span key={s} className="chip">
                 {s}
               </span>

@@ -574,6 +574,47 @@
   line-height: 1.5;
 }
 
+/* Experience */
+.xp {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.xp__item {
+  padding: 1.2rem 1.3rem;
+  background: #fffdf8;
+  border: 1px solid rgba(22, 20, 15, 0.16);
+  border-left: 5px solid var(--ink);
+}
+
+.xp__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.xp__head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.xp__org {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.xp__item p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
 /* =========================================================
    Quests
    ========================================================= */
@@ -809,6 +850,47 @@
   gap: 2rem;
 }
 
+.sk__focus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+}
+
+.panel--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.panel--ink .eyebrow {
+  color: var(--gold);
+}
+
+.focus {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.focus span {
+  font-family: var(--body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
 .sk__top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
@@ -980,6 +1062,12 @@
   border-left-color: var(--gold-pale);
 }
 
+.jr__entry--work {
+  border-left-color: var(--gold-deep);
+  border-left-style: double;
+  border-left-width: 6px;
+}
+
 .jr__kind {
   font-size: 0.64rem;
   font-weight: 700;
@@ -1049,7 +1137,10 @@
   align-items: start;
 }
 
+/* Stays in view while the side column scrolls, so there's no empty space under it. */
 .rs__doc {
+  position: sticky;
+  top: 4.5rem;
   border: 2px solid var(--ink);
   box-shadow: 8px 8px 0 var(--gold);
   background: #fffdf8;
@@ -1184,6 +1275,10 @@
   transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
+.ct__card--wide {
+  grid-column: 1 / -1;
+}
+
 .ct__card strong {
   font-size: 1.05rem;
   overflow-wrap: anywhere;
@@ -1265,6 +1360,7 @@
     max-width: 220px;
   }
   .pf-about,
+  .sk__focus,
   .qp__grid,
   .qp__facts,
   .sk__top,
@@ -1280,7 +1376,8 @@
     grid-template-columns: 1fr;
   }
   .qp__list,
-  .jr__side {
+  .jr__side,
+  .rs__doc {
     position: static;
   }
   .qp__detail {

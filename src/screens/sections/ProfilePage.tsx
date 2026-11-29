@@ -1,4 +1,4 @@
-import { contacts, profile, services } from '../../content/profile'
+import { contacts, experience, profile, services } from '../../content/profile'
 import { quests } from '../../content/projects'
 import { characterCredit } from '../../content/character'
 
@@ -7,15 +7,15 @@ const live = quests.filter((q) => q.status === 'live')
 
 const stats = [
   { label: 'Class', value: 'Full-stack developer', note: 'Web and mobile' },
-  { label: 'Guild', value: 'LSPU', note: 'Information Technology' },
+  { label: 'Guild', value: 'LSPU', note: `${profile.campus} · BS IT` },
   { label: 'Base', value: 'Laguna', note: 'Philippines' },
-  { label: 'Started', value: profile.since, note: 'First IT year' },
+  { label: 'Level', value: profile.yearLevel, note: 'BS IT, until 2028' },
   { label: 'Quests', value: String(quests.length), note: `${main} main · ${quests.length - main} side` },
   { label: 'Live', value: String(live.length), note: live.map((q) => q.title).join(', ') },
 ]
 
 const now = [
-  { label: 'Studying', value: profile.degree },
+  { label: 'Studying', value: `${profile.degree}, ${profile.yearLevel} (${profile.school}, ${profile.campus})` },
   { label: 'Building', value: 'Loved-IT, a live marketplace (web, API, Android)' },
   { label: 'Personal label', value: `${profile.studio}, for my own projects` },
   { label: 'Time zone', value: profile.timezone },
@@ -84,6 +84,24 @@ export function ProfilePage() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="block-title">Experience</h2>
+        <div className="xp">
+          {experience.map((x) => (
+            <article key={x.org} className="xp__item">
+              <div className="xp__head">
+                <div>
+                  <h3>{x.role}</h3>
+                  <span className="xp__org">{x.org}</span>
+                </div>
+                <span className={`tag ${x.when.includes('Present') ? 'tag--live' : ''}`}>{x.when}</span>
+              </div>
+              <p>{x.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
