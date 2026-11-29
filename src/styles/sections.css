@@ -733,6 +733,59 @@
   text-transform: uppercase;
 }
 
+/* Award ribbon: ink plate with a notched tail, gold star and title. */
+.qp__award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 1.6rem 0.45rem 0.8rem;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 50%, 100% 100%, 0 100%);
+}
+
+.qp__award i,
+.qp__star {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.qp__award strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.qp__award span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.qp__star {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.4rem;
+  vertical-align: -0.05rem;
+  background: var(--gold-deep);
+}
+
+.qp__item.is-active .qp__star {
+  background: var(--ink);
+}
+
+.qp__team {
+  margin: 0 0 1.2rem;
+  font-weight: 600;
+}
+
 .qp__summary {
   max-width: 62ch;
   margin: 0 0 1.5rem;

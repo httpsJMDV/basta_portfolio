@@ -89,7 +89,10 @@ export function QuestsPage() {
                         aria-current={q.id === quest.id ? 'true' : undefined}
                         onClick={() => pick(q.id, true)}
                       >
-                        <span className="qp__item-title">{q.title}</span>
+                        <span className="qp__item-title">
+                          {q.title}
+                          {q.award && <i className="qp__star" aria-label={q.award.title} />}
+                        </span>
                         <span className={`tag tag--${q.status}`}>{statusLabel[q.status]}</span>
                       </button>
                     </li>
@@ -118,6 +121,13 @@ function QuestDetail({ quest }: { quest: Quest }) {
         {quest.year && <span>{quest.year}</span>}
       </div>
       <h2 className="qp__name">{quest.title}</h2>
+      {quest.award && (
+        <p className="qp__award">
+          <i aria-hidden="true" />
+          <strong>{quest.award.title}</strong>
+          <span>{quest.award.detail}</span>
+        </p>
+      )}
       <p className="qp__summary">{quest.summary}</p>
 
       {quest.images ? (
@@ -150,6 +160,12 @@ function QuestDetail({ quest }: { quest: Quest }) {
           </div>
         )}
         <div>
+          {quest.team && (
+            <>
+              <h3 className="eyebrow">Team</h3>
+              <p className="qp__team">{quest.team.join(' · ')}</p>
+            </>
+          )}
           <h3 className="eyebrow">Built with</h3>
           <p className="chips">
             {quest.stack.map((s) => (

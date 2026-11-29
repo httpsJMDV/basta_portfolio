@@ -49,7 +49,7 @@ export const experience = [
     org: 'ReviewHub',
     year: '2026',
     when: 'Mar – May 2026',
-    text: 'Designed and built ReviewHub, an AI-powered study platform that turns notes and PDFs into structured learning material, with flashcard generation and timed practice exams.',
+    text: 'Designed and built ReviewHub with Rene Tuazon and Mia Cambe: an AI-powered study platform that turns notes and PDFs into structured learning material, with flashcards and timed practice exams. Champion at the CSS Department Expo, May 2026.',
   },
 ]
 
@@ -185,6 +185,12 @@ export const journey: { year: string; kind: JourneyKind; title: string; note: st
   { year: '2026', kind: 'Project', title: 'PlantifierAI', note: 'Team project with real-time features, presented in October.' },
   { year: '2026', kind: 'Project', title: "Kuya Lito's Barbershop", note: 'Barbershop website with Laravel, Tailwind and GSAP. Still in progress.' },
   { year: '2026', kind: 'Project', title: 'Computer vision experiments', note: 'Hologram Glitch Band (hand tracking) and a smoke and fire detector, both in Python.' },
+  {
+    year: '2026',
+    kind: 'Milestone',
+    title: 'Champion, CSS Department Expo',
+    note: 'May 25. ReviewHub won the expo at LSPU Main Campus. Built with Rene Tuazon and Mia Cambe.',
+  },
   { year: '2026', kind: 'Work', title: 'Web Developer, ReviewHub', note: 'March to May. An AI study platform with flashcards and timed practice exams.' },
   { year: '2026', kind: 'Project', title: 'Nexora Technologies', note: 'A company profile site for a client-server technologies course.' },
   { year: '2025', kind: 'Work', title: 'Web Developer, Del Valle Studios', note: 'My own label for personal projects, starting with Fitness Limitation. Still going.' },
@@ -203,6 +209,7 @@ export const education = [
 ]
 
 export const awards = [
+  { year: '2026', title: 'Champion, CSS Expo', where: 'LSPU Main Campus · ReviewHub' },
   { year: '2018–2020', title: 'Honor Roll', where: 'Pedro Guevara Memorial NHS' },
   { year: '2019', title: 'Best in Science', where: 'Pedro Guevara Memorial NHS' },
   { year: '2015', title: 'Perfect Attendance', where: 'Santo Angel Norte ES' },

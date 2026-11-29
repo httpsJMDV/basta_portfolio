@@ -24,6 +24,10 @@ export interface Quest {
   stack: string[]
   links?: { label: string; href: string }[]
   images?: string[]
+  /** An award or win, shown as a ribbon on the project. */
+  award?: { title: string; detail: string }
+  /** Everyone who built it (shown as the team). */
+  team?: string[]
 }
 
 export const quests: Quest[] = [
@@ -44,6 +48,26 @@ export const quests: Quest[] = [
     stack: ['React', 'TypeScript', 'Laravel', 'Flutter', 'Groq', 'Cloudflare'],
     links: [{ label: 'Visit loved-it.shop', href: 'https://loved-it.shop' }],
     images: [1, 2, 3].map((n) => asset(`images/lovedit-${n}.webp`)),
+  },
+  {
+    id: 'reviewhub',
+    title: 'ReviewHub',
+    tier: 'main',
+    status: 'school',
+    year: 'Mar–May 2026',
+    award: { title: 'Champion', detail: 'CSS Department Expo, LSPU Main Campus · May 25, 2026' },
+    summary:
+      'An AI-powered study platform that turns PDFs, notes and custom reviewers into structured study material: key concepts, detailed explanations and practice questions. It won the CSS department expo at LSPU Main Campus.',
+    points: [
+      'Upload a PDF, paste notes or build a reviewer by hand',
+      'Flashcards for active recall and timed practice exams with instant feedback',
+      'Library, notes, progress tracking and a study dashboard',
+      'Easy, medium or hard, matched to the grade level',
+    ],
+    stack: ['Node.js', 'Express', 'MySQL', 'Groq'],
+    team: ['Rene Tuazon', 'Mia Cambe', 'Jay Mark Del Valle'],
+    links: [{ label: 'View the code on GitHub', href: 'https://github.com/httpsJMDV/basta_review_hub' }],
+    images: [1, 2, 3].map((n) => asset(`images/reviewhub-${n}.webp`)),
   },
   {
     id: 'plantifier',
@@ -115,20 +139,6 @@ export const quests: Quest[] = [
       'A calibration view that shows exactly what the detector sees',
     ],
     stack: ['Python', 'OpenCV', 'NumPy'],
-  },
-  {
-    id: 'reviewhub',
-    title: 'ReviewHub',
-    tier: 'side',
-    status: 'prototype',
-    year: 'Mar–May 2026',
-    summary: 'An AI-powered study platform that turns notes and PDFs into structured learning material. I designed and built it as its web developer.',
-    points: [
-      'Upload a PDF or paste notes to generate a reviewer',
-      'Flashcard generation and timed practice exams from the same material',
-      'Easy, medium or hard, to match the grade level',
-    ],
-    stack: ['Node.js', 'Express', 'MySQL', 'Groq'],
   },
   {
     id: 'nexora',

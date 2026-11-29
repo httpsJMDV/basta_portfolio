@@ -17,6 +17,7 @@ const stats = [
 const now = [
   { label: 'Studying', value: `${profile.degree}, ${profile.yearLevel} (${profile.school}, ${profile.campus})` },
   { label: 'Building', value: 'Loved-IT, a live marketplace (web, API, Android)' },
+  { label: 'Latest win', value: 'Champion, CSS Department Expo 2026 (ReviewHub)' },
   { label: 'Personal label', value: `${profile.studio}, for my own projects` },
   { label: 'Time zone', value: profile.timezone },
 ]
