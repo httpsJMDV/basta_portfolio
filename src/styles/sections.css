@@ -428,27 +428,60 @@
   padding-top: 0.4rem;
 }
 
+/* Quest objectives: a numbered slanted ink tag per line (like the menu tags), a rule under
+   each row, and a pale gold sweep on hover. */
 .ticks {
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: objective;
+  border-top: 2px solid var(--ink);
 }
 
 .ticks li {
-  position: relative;
-  padding: 0.4rem 0 0.4rem 1.4rem;
+  counter-increment: objective;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  padding: 0.75rem 0.6rem 0.75rem 0;
   line-height: 1.5;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(90deg, var(--gold-pale), transparent) no-repeat left / 0% 100%;
+  transition: background-size 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .ticks li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.9em;
-  width: 8px;
-  height: 8px;
+  content: counter(objective, decimal-leading-zero);
+  justify-self: start;
+  margin-top: 0.12em;
+  padding: 0.3rem 0.75rem 0.24rem 0.5rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.ticks li:hover {
+  background-size: 100% 100%;
+}
+
+.ticks li:hover::before {
   background: var(--gold);
-  outline: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticks li,
+  .ticks li::before {
+    transition: none;
+  }
 }
 
 .credit {
