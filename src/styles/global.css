@@ -596,148 +596,197 @@ img {
   color: var(--ink-2);
 }
 
-/* Info card for the highlighted menu item (right side, wide screens only).
-   Centred with `translate` and revealed with clip-path, so neither fights the GSAP x tween. */
-.minfo {
+/* Details for the highlighted menu item: open callouts, no box (wide screens only).
+   Tilted with `rotate` so it doesn't fight the GSAP x tween on the same element. */
+.mi {
   position: absolute;
   z-index: 2;
-  right: clamp(1.5rem, 3vw, 4rem);
-  top: 50%;
-  translate: 0 -50%;
-  width: 290px;
-  background: #fffdf8;
-  border: 2px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--gold);
-  animation: minfo-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  top: clamp(6.5rem, 16vh, 10rem);
+  right: clamp(1.5rem, 3.5vw, 4.5rem);
+  width: clamp(330px, 25vw, 470px);
+  rotate: -3deg;
+  pointer-events: none;
 }
 
-.minfo::after {
-  content: '';
+/* Giant outlined item number behind everything. */
+.mi__ghost {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 16px;
-  height: 16px;
-  background: var(--gold);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  z-index: -1;
+  top: -0.32em;
+  right: -0.06em;
+  font-family: var(--display);
+  font-size: clamp(9rem, 13vw, 15rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(201, 161, 63, 0.6);
+  user-select: none;
+  animation: mi-ghost 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-@keyframes minfo-in {
+@keyframes mi-ghost {
   from {
     opacity: 0;
-    clip-path: inset(0 0 0 100%);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
+    translate: 40px 0;
   }
 }
 
-.minfo__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.55rem 0.9rem;
+/* Rows, chips and tags slide in one after another (--i set inline). */
+.mi__tag,
+.mi__big,
+.mi__row,
+.mi__chips span,
+.mi__hint {
+  animation: mi-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes mi-in {
+  from {
+    opacity: 0;
+    translate: 28px 0;
+  }
+}
+
+.mi__tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0.45rem 1.4rem 0.38rem 0.9rem;
   background: var(--ink);
-  border-bottom: 3px solid var(--gold);
   color: var(--paper);
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 1.7vw, 1.9rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
 }
 
-.minfo__num {
-  font-size: 0.62rem;
+.mi__tag span {
+  font-family: var(--body);
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--gold);
 }
 
-.minfo__title {
-  font-family: var(--display);
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.minfo__big {
+.mi__big {
   display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding: 0.85rem 0.9rem 0.5rem;
+  align-items: flex-end;
+  gap: 0.9rem;
+  margin: 1.1rem 0 0.9rem;
 }
 
-.minfo__big strong {
+.mi__big strong {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 3.2rem;
-  line-height: 0.9;
+  font-size: clamp(4.2rem, 5.2vw, 6.2rem);
+  line-height: 0.82;
+  color: var(--ink);
+  text-shadow: 0.06em 0.06em 0 var(--gold);
 }
 
-.minfo__big span {
-  font-size: 0.64rem;
+.mi__big span {
+  max-width: 12ch;
+  padding-bottom: 0.25rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  line-height: 1.35;
   text-transform: uppercase;
   color: var(--gold-deep);
 }
 
-.minfo__rows {
+.mi__rows {
   margin: 0;
-  padding: 0 0.9rem;
 }
 
-.minfo__rows div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.45rem 0;
-  border-top: 1px solid var(--rule);
+/* One fact per row: slanted ink label, bold value, gold rule underneath. */
+.mi__row {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat left bottom / 100% 2px;
 }
 
-.minfo__rows dt {
-  flex-shrink: 0;
-  font-size: 0.6rem;
+.mi__row dt {
+  justify-self: start;
+  padding: 0.28rem 0.85rem 0.24rem 0.55rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
 }
 
-.minfo__rows dd {
+.mi__row dd {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: clamp(0.95rem, 1vw, 1.1rem);
   font-weight: 600;
-  text-align: right;
   overflow-wrap: anywhere;
 }
 
-.minfo__chips {
+.mi__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  margin: 0;
-  padding: 0.6rem 0.9rem 0;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
 }
 
-.minfo__chips span {
-  padding: 0.2rem 0.45rem;
-  background: var(--paper-2);
+.mi__chips span {
+  padding: 0.32rem 0.8rem 0.28rem 0.6rem;
+  background: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.35rem) 100%, 0 100%);
+}
+
+.mi__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.3rem 0 0;
   font-size: 0.68rem;
   font-weight: 700;
-}
-
-.minfo__hint {
-  margin: 0.8rem 0 0;
-  padding: 0.55rem 0.9rem;
-  border-top: 1px dashed var(--rule);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
 
+.mi__hint i {
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  background: var(--gold);
+  outline: 1.5px solid var(--ink);
+}
+
+/* Laptop widths: a bit narrower panel and slightly smaller menu words so the two never touch. */
+@media (max-width: 1599px) {
+  .mi {
+    width: clamp(280px, 22vw, 360px);
+  }
+  .mi__row {
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+  .mi__row dd {
+    font-size: 0.86rem;
+  }
+  .menu__label {
+    font-size: clamp(2.5rem, 5vw, 5.2rem);
+  }
+}
+
 @media (max-width: 1279px) {
-  .minfo {
+  .mi {
     display: none;
   }
 }

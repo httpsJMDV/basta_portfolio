@@ -72,39 +72,58 @@ const INFO: Record<SectionId, Info> = {
   },
 }
 
-/** Description card for the highlighted menu item, like an item's info panel in a game. */
+/**
+ * Details for the highlighted menu item, laid out as open callouts (no box): a giant outlined
+ * number behind, a slanted title tag, a big stat, and fact rows that slide in one by one.
+ */
 export function MenuInfo({ id }: { id: SectionId }) {
   const index = menu.findIndex((m) => m.id === id)
   const info = INFO[id]
+  const num = String(index + 1).padStart(2, '0')
+  // Each row/chip gets its place in the stagger via --i.
+  let i = 0
+  const step = () => ({ '--i': i++ }) as React.CSSProperties
+
   return (
-    <aside className="minfo" key={id} aria-live="polite">
-      <header className="minfo__head">
-        <span className="minfo__num">
-          {String(index + 1).padStart(2, '0')} / {String(menu.length).padStart(2, '0')}
+    <aside className="mi" key={id} aria-live="polite">
+      <span className="mi__ghost" aria-hidden="true">
+        {num}
+      </span>
+
+      <p className="mi__tag" style={step()}>
+        <span>
+          {num} / {String(menu.length).padStart(2, '0')}
         </span>
-        <span className="minfo__title">{menu[index].label}</span>
-      </header>
-      <div className="minfo__big">
+        {menu[index].label}
+      </p>
+
+      <div className="mi__big" style={step()}>
         <strong>{info.big}</strong>
         <span>{info.bigLabel}</span>
       </div>
-      <dl className="minfo__rows">
+
+      <dl className="mi__rows">
         {info.rows.map(([k, v]) => (
-          <div key={k}>
+          <div key={k} className="mi__row" style={step()}>
             <dt>{k}</dt>
             <dd>{v}</dd>
           </div>
         ))}
       </dl>
+
       {info.chips && (
-        <p className="minfo__chips">
+        <p className="mi__chips">
           {info.chips.map((c) => (
-            <span key={c}>{c}</span>
+            <span key={c} style={step()}>
+              {c}
+            </span>
           ))}
         </p>
       )}
-      <p className="minfo__hint">
-        <span className="key">Enter</span> Open {menu[index].label}
+
+      <p className="mi__hint" style={step()}>
+        <i aria-hidden="true" />
+        <span className="key">Enter</span> to open {menu[index].label}
       </p>
     </aside>
   )

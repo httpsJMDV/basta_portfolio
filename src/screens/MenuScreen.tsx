@@ -118,7 +118,7 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
         // Fade only: a transform tween here would overwrite the bar's position and tilt set by placeBar.
         .from('.menu__bar', { opacity: 0, duration: dur(0.35) }, '-=0.2')
         .from('.menu__hint', { opacity: 0, duration: dur(0.3) }, '-=0.1')
-        .from('.minfo', { x: 60, opacity: 0, duration: dur(0.5) }, '-=0.4')
+        .from('.mi', { x: 60, opacity: 0, duration: dur(0.5) }, '-=0.4')
       if (motionOK) {
         // Slow handheld-camera drift on the whole character, plus breathing.
         gsap.fromTo(stage.current, { rotation: -1.2, scale: 1 }, { rotation: 1.2, scale: 1.03, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut' })
