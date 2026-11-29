@@ -25,14 +25,19 @@ function element() {
   return audio
 }
 
+let fadeId = 0
+
 function fadeTo(target: number, ms: number) {
   const a = element()
   if (!a) return
+  const id = ++fadeId // a newer fade cancels this one
   const from = a.volume
   const t0 = performance.now()
   const step = (now: number) => {
-    const k = Math.min(1, (now - t0) / ms)
-    a.volume = from + (target - from) * k
+    if (id !== fadeId) return
+    // rAF's timestamp can be a hair earlier than t0, so clamp k (a negative volume throws and kills the fade).
+    const k = Math.max(0, Math.min(1, (now - t0) / ms))
+    a.volume = Math.max(0, Math.min(1, from + (target - from) * k))
     if (k < 1) requestAnimationFrame(step)
     else if (target === 0) a.pause()
   }
@@ -48,7 +53,8 @@ export const bgm = {
     listeners.forEach((fn) => fn())
     const a = element()
     if (!a || muted) return
-    void a.play().then(() => fadeTo(VOLUME, 1600)).catch(() => {})
+    // On a slow connection play() resolves late; skip the fade-in if the visitor muted it meanwhile.
+    void a.play().then(() => !muted && fadeTo(VOLUME, 1600)).catch(() => {})
   },
   isMuted: () => muted,
   setMuted(value: boolean) {
@@ -57,7 +63,7 @@ export const bgm = {
     const a = element()
     if (a && started) {
       if (value) fadeTo(0, 400)
-      else void a.play().then(() => fadeTo(VOLUME, 800)).catch(() => {})
+      else void a.play().then(() => !muted && fadeTo(VOLUME, 800)).catch(() => {})
     }
     listeners.forEach((fn) => fn())
   },
