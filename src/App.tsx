@@ -1,0 +1,82 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import type { SectionId } from './content/menu'
+import { TitleScreen } from './screens/TitleScreen'
+import { MenuScreen } from './screens/MenuScreen'
+import { SectionScreen } from './screens/SectionScreen'
+import { Hud } from './components/Hud'
+import { sfx } from './lib/sfx'
+import { motionOK } from './lib/motion'
+
+type Screen = 'title' | 'menu' | SectionId
+
+export default function App() {
+  const [screen, setScreen] = useState<Screen>('title')
+  const [lastSection, setLastSection] = useState<SectionId | null>(null)
+  const wipe = useRef<HTMLDivElement>(null)
+  const busy = useRef(false)
+
+  // Gold sweep that covers the screen, swaps it, then uncovers it.
+  const go = useCallback((next: Screen) => {
+    if (busy.current) return
+    busy.current = true
+    if (!motionOK || !wipe.current) {
+      setScreen(next)
+      busy.current = false
+      return
+    }
+    gsap
+      .timeline({ onComplete: () => void (busy.current = false) })
+      .set(wipe.current, { display: 'block', xPercent: -130 })
+      .to(wipe.current, { xPercent: 0, duration: 0.34, ease: 'power3.in' })
+      .add(() => setScreen(next))
+      .to(wipe.current, { xPercent: 130, duration: 0.46, ease: 'power3.out' }, '+=0.04')
+      .set(wipe.current, { display: 'none' })
+  }, [])
+
+  const start = useCallback(() => {
+    if (busy.current) return
+    sfx.start()
+    go('menu')
+  }, [go])
+
+  const open = useCallback(
+    (id: SectionId) => {
+      if (busy.current) return
+      sfx.select()
+      setLastSection(id)
+      go(id)
+    },
+    [go],
+  )
+
+  const back = useCallback(() => {
+    if (busy.current) return
+    sfx.back()
+    go(screen === 'menu' ? 'title' : 'menu')
+  }, [go, screen])
+
+  useEffect(() => {
+    if (screen === 'title') return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Backspace') {
+        e.preventDefault()
+        back()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [screen, back])
+
+  return (
+    <div className="app">
+      {screen === 'title' && <TitleScreen onStart={start} />}
+      {screen === 'menu' && <MenuScreen initial={lastSection} onSelect={open} />}
+      {screen !== 'title' && screen !== 'menu' && <SectionScreen key={screen} id={screen} />}
+      {screen !== 'title' && <Hud showBack={screen !== 'menu'} onBack={back} />}
+      <div className="wipe" ref={wipe} aria-hidden="true">
+        <span className="wipe__ink" />
+      </div>
+    </div>
+  )
+}

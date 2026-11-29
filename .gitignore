@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# The old 2025 site, kept here only for reference (it still lives in the basta_portfolio repo)
+_old-site/
