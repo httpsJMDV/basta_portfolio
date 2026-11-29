@@ -11,6 +11,15 @@ export const poses = {
 
 export type Pose = keyof typeof poses
 
+// Depth map per pose (grey PNG, brighter = closer to the camera), used for the 3D camera effect.
+// Made with Depth Anything V2; regenerate if a pose's art changes.
+export const depthMaps: Record<Pose, string> = {
+  'guy-reach': asset('character/guy-reach-depth.png'),
+  'guy-arms': asset('character/guy-arms-depth.png'),
+  'girl-pocket': asset('character/girl-pocket-depth.png'),
+  'girl-wave': asset('character/girl-wave-depth.png'),
+}
+
 /** Pose on the title screen. Each menu item picks its own pose in menu.ts. */
 export const titlePose: Pose = 'guy-reach'
 

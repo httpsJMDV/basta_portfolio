@@ -91,12 +91,16 @@ img {
   height: 100%;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(16px 10px 0 var(--gold));
   user-select: none;
   will-change: transform;
 }
 
-.menu .character__art {
+/* Flat fallback only; the 3D canvas draws its own echo in the shader. */
+.character--echo-gold .character__art {
+  filter: drop-shadow(16px 10px 0 var(--gold));
+}
+
+.character--echo-paper .character__art {
   filter: drop-shadow(16px 10px 0 var(--paper));
 }
 

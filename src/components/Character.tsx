@@ -1,11 +1,70 @@
 import { forwardRef, useEffect, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { poses, type Pose } from '../content/character'
+import { depthMaps, poses, type Pose } from '../content/character'
 import { motionOK } from '../lib/motion'
+import { createDepthRenderer, webglOK, type DepthRenderer } from '../lib/depth'
 
-// The character beside the menu. Every pose is loaded up front (stacked, only one visible),
-// so switching poses is instant: the old one slips out and the new one cuts in.
-export const Character = forwardRef<HTMLDivElement, { pose: Pose }>(function Character({ pose }, ref) {
+type Echo = 'gold' | 'paper'
+const ECHO_RGB: Record<Echo, [number, number, number]> = {
+  gold: [0xc9 / 255, 0xa1 / 255, 0x3f / 255],
+  paper: [0xf6 / 255, 0xf3 / 255, 0xec / 255],
+}
+const ORDER = Object.keys(poses) as Pose[]
+
+/**
+ * The character beside the menu. With WebGL it's drawn in 3D (depth-map parallax with a moving camera);
+ * otherwise, or when the visitor prefers reduced motion, the flat pictures are used.
+ * `echo` is the colour of the offset silhouette behind the art.
+ */
+export const Character = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function Character(props, ref) {
+  return webglOK && motionOK ? <DepthCharacter {...props} ref={ref} /> : <FlatCharacter {...props} ref={ref} />
+})
+
+const DepthCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function DepthCharacter({ pose, echo }, ref) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const renderer = useRef<DepthRenderer | null>(null)
+  const shown = useRef<Pose>(pose)
+  const swap = useRef<gsap.core.Timeline | null>(null)
+
+  useEffect(() => {
+    const sources = Object.fromEntries(ORDER.map((p) => [p, { image: poses[p], depth: depthMaps[p] }]))
+    renderer.current = createDepthRenderer(canvas.current!, sources, shown.current, ECHO_RGB[echo])
+    return () => {
+      swap.current?.kill()
+      renderer.current?.destroy()
+      renderer.current = null
+    }
+  }, [echo])
+
+  // Cut-in: slip out, swap the pose while hidden, slide back in while the camera whips sideways.
+  useEffect(() => {
+    const prev = shown.current
+    if (prev === pose || !canvas.current) return
+    shown.current = pose
+    const dir = ORDER.indexOf(pose) > ORDER.indexOf(prev) ? 1 : -1
+    swap.current?.kill()
+    swap.current = gsap
+      .timeline()
+      .to(canvas.current, { x: -40 * dir, autoAlpha: 0, duration: 0.14, ease: 'power2.in', overwrite: 'auto' })
+      .add(() => {
+        renderer.current?.setPose(pose)
+        renderer.current?.kick(dir)
+      })
+      .fromTo(
+        canvas.current,
+        { x: 70 * dir, skewX: -6 * dir, autoAlpha: 0 },
+        { x: 0, skewX: 0, autoAlpha: 1, duration: 0.38, ease: 'power3.out' },
+      )
+  }, [pose])
+
+  return (
+    <div ref={ref} className="character" aria-hidden="true">
+      <canvas ref={canvas} className="character__art character__art--3d" />
+    </div>
+  )
+})
+
+const FlatCharacter = forwardRef<HTMLDivElement, { pose: Pose; echo: Echo }>(function FlatCharacter({ pose, echo }, ref) {
   const imgs = useRef<Partial<Record<Pose, HTMLImageElement | null>>>({})
   const shown = useRef<Pose>(pose)
 
@@ -37,8 +96,8 @@ export const Character = forwardRef<HTMLDivElement, { pose: Pose }>(function Cha
   }, [pose])
 
   return (
-    <div ref={ref} className="character" aria-hidden="true">
-      {(Object.keys(poses) as Pose[]).map((name) => (
+    <div ref={ref} className={`character character--echo-${echo}`} aria-hidden="true">
+      {ORDER.map((name) => (
         <img
           key={name}
           ref={(el) => {

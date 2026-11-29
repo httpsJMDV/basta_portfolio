@@ -55,7 +55,7 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
         <span className="title__mask"><span className="title__line">{profile.firstName}</span></span>
         <span className="title__mask title__mask--offset"><span className="title__line">{profile.lastName}</span></span>
       </h1>
-      <Character pose={titlePose} />
+      <Character pose={titlePose} echo="gold" />
       <button className="title__start" onClick={onStart}>
         <span className="title__start-text title__start-text--keys">Press any key</span>
         <span className="title__start-text title__start-text--touch">Tap to start</span>
