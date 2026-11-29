@@ -21,6 +21,8 @@ interface Props {
   anchor?: 'left' | 'center' | 'right'
   /** Mirror the art so the character faces the other way. */
   flip?: boolean
+  /** 3D camera strength (1 = normal). Lower it where the art is shown very large. */
+  depth?: number
 }
 
 /**
@@ -32,7 +34,7 @@ export const Character = forwardRef<HTMLDivElement, Props>(function Character(pr
 })
 
 const DepthCharacter = forwardRef<HTMLDivElement, Props>(function DepthCharacter(
-  { pose, echo, fit = 'contain', anchor = 'center', flip = false },
+  { pose, echo, fit = 'contain', anchor = 'center', flip = false, depth = 1 },
   ref,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -42,13 +44,19 @@ const DepthCharacter = forwardRef<HTMLDivElement, Props>(function DepthCharacter
 
   useEffect(() => {
     const sources = Object.fromEntries(ORDER.map((p) => [p, { image: poses[p], depth: depthMaps[p] }]))
-    renderer.current = createDepthRenderer(canvas.current!, sources, shown.current, { echo: ECHO_RGB[echo], fit, anchor, flip })
+    renderer.current = createDepthRenderer(canvas.current!, sources, shown.current, {
+      echo: ECHO_RGB[echo],
+      fit,
+      anchor,
+      flip,
+      strength: depth,
+    })
     return () => {
       swap.current?.kill()
       renderer.current?.destroy()
       renderer.current = null
     }
-  }, [echo, fit, anchor, flip])
+  }, [echo, fit, anchor, flip, depth])
 
   // Cut-in: slip out, swap the pose while hidden, slide back in while the camera whips sideways.
   useEffect(() => {

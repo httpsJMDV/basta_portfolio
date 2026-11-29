@@ -199,7 +199,8 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
         <span className="menu__monogram">{profile.tag}</span>
       </div>
       <div className="menu__stage" ref={stage}>
-        <Character ref={char} pose={menu[active].pose} echo="paper" fit="height" anchor="right" />
+        {/* Gentler 3D here: the art is shown very large, and a full-strength move stretches the reaching hand. */}
+        <Character ref={char} pose={menu[active].pose} echo="paper" fit="height" anchor="right" depth={0.45} />
       </div>
 
       <nav className="menu__nav" aria-label="Main menu">
@@ -227,7 +228,7 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
           ))}
         </div>
         <p className="menu__hint" id="menu-hint" key={active}>
-          {menu[active].hint}
+          <span>{menu[active].hint}</span>
         </p>
       </nav>
 

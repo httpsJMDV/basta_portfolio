@@ -191,9 +191,7 @@
 .panel,
 .card,
 .stat,
-.sk__group,
-.usage,
-.ct__card {
+.usage {
   background: #fffdf8;
   border: 1px solid rgba(22, 20, 15, 0.16);
   border-top: 3px solid var(--gold);
@@ -1436,41 +1434,248 @@
 }
 
 /* =========================================================
-   Resume
+   Resume: viewer on the left, ID card + tabbed summary on the right
    ========================================================= */
-.rs {
+.rv {
   display: grid;
-  gap: 1.75rem;
-}
-
-/* Viewer and summary stretch to the same height: the taller one sets it, the other fills. */
-.rs__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 1.75rem;
   align-items: stretch;
 }
 
-.rs__doc {
+.rv__viewer {
   display: flex;
   flex-direction: column;
 }
 
-.rs__aside {
+.rv__side {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.rs__grow {
-  flex: 1;
+/* ID card: dark, with a cut corner and a gold edge. */
+.rv__id {
+  position: relative;
+  padding: 1.5rem 1.6rem 1.3rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-left: 6px solid var(--gold);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
 }
 
-.rs__bottom {
+.rv__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.rv__eyebrow i {
+  width: 8px;
+  height: 8px;
+  rotate: 45deg;
+  background: var(--gold);
+}
+
+.rv__name {
+  margin: 0.6rem 0 0.3rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rv__role {
+  margin: 0 0 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.65);
+}
+
+.rv__summary {
+  margin: 0 0 1.25rem;
+  line-height: 1.6;
+  color: rgba(246, 243, 236, 0.88);
+}
+
+.rv__actions {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: stretch;
+  gap: 0.6rem;
+}
+
+.rv__btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid rgba(246, 243, 236, 0.4);
+  color: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.rv__btn i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  rotate: 45deg;
+  transition: translate 0.18s;
+}
+
+.rv__btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.rv__btn:hover i {
+  translate: 4px 0;
+}
+
+.rv__btn--primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.rv__btn--primary:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.rv__meta {
+  margin: 0.9rem 0 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 236, 0.5);
+}
+
+/* Tabbed summary. */
+.rv__tabs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+}
+
+.rv__tablist {
+  display: flex;
+  border-bottom: 3px solid var(--gold);
+  background: var(--paper-2);
+}
+
+.rv__tab {
+  flex: 1;
+  padding: 0.75rem 0.5rem 0.65rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+}
+
+.rv__tab:hover {
+  color: var(--ink);
+  background: var(--gold-pale);
+}
+
+.rv__tab.is-active {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.rv__panel {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  padding: 0.4rem 1.25rem 1rem;
+}
+
+.rv__item {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.9rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rv__item:last-child {
+  border-bottom: 0;
+}
+
+.rv__year {
+  align-self: start;
+  padding: 0.22rem 0.4rem 0.18rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  line-height: 1.1;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.35rem) 100%, 0 100%);
+}
+
+.rv__item h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.rv__org {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.rv__item p {
+  margin: 0.4rem 0 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.rv__when {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.rv__skillset {
+  padding: 0.9rem 0 0.4rem;
+}
+
+.rv__skillset .chips {
+  margin-top: 0.6rem;
+}
+
+.chip--gold {
+  background: var(--gold);
+  border-color: var(--ink);
 }
 
 /* ---------- Themed PDF viewer ---------- */
@@ -1717,173 +1922,257 @@
   border-color: var(--gold);
 }
 
-.rs__name {
-  margin: 0;
+/* =========================================================
+   Contact: statement + call to action on the left, channel list on the right
+   ========================================================= */
+.cx {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.cx__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cx__status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulse 1.8s infinite;
+}
+
+.cx__big {
+  margin: 1.1rem 0 1.5rem;
   font-family: var(--display);
-  font-weight: 400;
-  font-size: 2rem;
+  font-size: clamp(3rem, 5.6vw, 5.4rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.cx__big span {
+  position: relative;
+  z-index: 0;
+  padding: 0 0.12em;
+}
+
+.cx__big span::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 0.42em;
+  background: var(--gold);
+  transform: skewX(-12deg);
+}
+
+.cx__text {
+  max-width: 48ch;
+  margin: 0 0 1.6rem;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.cx__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+}
+
+/* Big gold email button: label on top, address below, arrow on the right. */
+.cx__mail {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.85rem 3.2rem 0.85rem 1.2rem;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.cx__mail:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.cx__mail-label {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
   line-height: 1;
   text-transform: uppercase;
 }
 
-.rs__role {
-  margin: 0.4rem 0 0.9rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+.cx__mail-value {
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
-.rs__summary {
-  margin: 0 0 1.25rem;
-  line-height: 1.6;
+.cx__mail i {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: -0.35rem;
+  border-top: 2.5px solid var(--ink);
+  border-right: 2.5px solid var(--ink);
+  rotate: 45deg;
 }
 
-/* Year + entry rows (Experience, Education) with a gold tick on the left. */
-.rs-list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rs-list li {
-  display: grid;
-  grid-template-columns: 3.8rem 1fr;
-  gap: 0.9rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.rs-list li:first-child {
-  border-top: 0;
-  padding-top: 0.2rem;
-}
-
-.rs-list__year {
-  align-self: start;
-  padding: 0.2rem 0.4rem 0.15rem;
-  background: var(--ink);
-  color: var(--gold);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  line-height: 1.1;
-  text-align: center;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 0.35rem) 100%, 0 100%);
-}
-
-.rs-list strong {
-  display: block;
-  font-size: 1rem;
-}
-
-.rs-list span {
-  display: block;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-
-.rs-list .rs-list__org {
-  font-size: 0.7rem;
+.cx__copy {
+  padding: 0.8rem 1.2rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  cursor: pointer;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cx__copy:hover {
+  background: var(--gold-pale);
+}
+
+.cx__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 1.6rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+
+.cx__facts div {
+  padding: 0.8rem 0.9rem 0.85rem 0;
+}
+
+.cx__facts div + div {
+  padding-left: 0.9rem;
+  border-left: 1px solid var(--rule);
+}
+
+.cx__facts dt {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-deep);
 }
 
-/* =========================================================
-   Contact
-   ========================================================= */
-.ct {
-  display: grid;
-  gap: 2.5rem;
+.cx__facts dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.ct__big {
-  margin: 0 0 1rem;
+.cx__help .chips {
+  margin-top: 0.2rem;
+}
+
+/* Channel list, like the main menu: hover sweeps a gold bar across the row. */
+.cx__channels ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.cx__row {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: 2rem 7.5rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.05rem 0.6rem;
+  border-bottom: 2px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.cx__row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--gold);
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  transition: clip-path 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cx__row:hover::before,
+.cx__row:focus-visible::before {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%);
+}
+
+.cx__num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.cx__row:hover .cx__num {
+  color: var(--ink);
+}
+
+.cx__label {
   font-family: var(--display);
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
-  line-height: 0.95;
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
   text-transform: uppercase;
 }
 
-.ct__text {
-  max-width: 56ch;
-  margin: 0 0 1.5rem;
-  font-size: 1.12rem;
-  line-height: 1.65;
-}
-
-.ct__cards {
+.cx__value {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.ct__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.2rem 2.75rem 1.2rem 1.25rem;
-  color: var(--ink);
-  text-decoration: none;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-
-.ct__card--wide {
-  grid-column: 1 / -1;
-}
-
-.ct__card strong {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.ct__card .eyebrow {
-  margin: 0;
-}
-
-.ct__note {
-  font-size: 0.82rem;
+.cx__value small {
+  font-size: 0.72rem;
+  font-weight: 500;
   color: var(--ink-2);
 }
 
-.ct__arrow {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.2rem;
-  width: 0.7rem;
-  height: 0.7rem;
-  border-top: 2.5px solid var(--ink);
-  border-right: 2.5px solid var(--ink);
-  transform: rotate(45deg);
-  transition: transform 0.2s;
-}
-
-.ct__card:hover,
-.ct__card:focus-visible {
-  background: var(--gold);
-  transform: translateY(-3px);
-  box-shadow: 6px 6px 0 var(--ink);
-}
-
-.ct__card:hover .eyebrow,
-.ct__card:hover .ct__note {
+.cx__row:hover .cx__value small {
   color: var(--ink);
 }
 
-.ct__card:hover .ct__arrow {
-  transform: translateX(4px) rotate(45deg);
+.cx__arrow {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-top: 2.5px solid var(--ink);
+  border-right: 2.5px solid var(--ink);
+  rotate: 45deg;
+  transition: translate 0.2s;
 }
 
-.ct__info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2.5rem;
+.cx__row:hover .cx__arrow {
+  translate: 4px 0;
 }
 
 /* =========================================================
@@ -1925,20 +2214,32 @@
   .qp__facts,
   .sk__top,
   .jr,
-  .rs__top,
-  .rs__bottom,
-  .ct__info {
+  .rv,
+  .cx {
     grid-template-columns: 1fr;
   }
   .pf .stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .ct__cards {
+  .cx__facts {
     grid-template-columns: 1fr;
   }
+  .cx__facts div + div {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .cx__row {
+    grid-template-columns: 1.6rem minmax(0, 1fr) 1rem;
+  }
+  .cx__label {
+    grid-column: 2;
+  }
+  .cx__value {
+    grid-column: 2;
+  }
   .qp__list,
-  .jr__side,
-  .rs__doc {
+  .jr__side {
     position: static;
   }
   /* Skill areas become a swipeable row of tabs. */

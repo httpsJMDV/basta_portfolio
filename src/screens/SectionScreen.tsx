@@ -25,8 +25,8 @@ const REVEAL = [
   '.filters', '.qp__grid',
   '.sk__focus > *', '.sk__top .stat', '.usage', '.ab',
   '.tl-legend', '.tl__year', '.jr__side .panel',
-  '.rs__top', '.rs__bottom > *',
-  '.ct__hero', '.ct__card', '.ct__info > *',
+  '.rv__viewer', '.rv__id', '.rv__tabs',
+  '.cx__hero > *', '.cx__channels .eyebrow', '.cx__channels li',
 ].join(',')
 
 /**

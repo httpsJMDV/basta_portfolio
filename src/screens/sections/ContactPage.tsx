@@ -5,20 +5,35 @@ export function ContactPage() {
   const email = contacts.find((c) => c.label === 'Email')!
   const [copied, setCopied] = useState(false)
 
+  const channels = [
+    ...contacts.map((c) => ({ ...c, download: false })),
+    { label: 'Resume', value: 'Download the PDF', href: profile.resume, note: 'Education, skills and projects', download: true },
+  ]
+
   return (
-    <div className="ct">
-      <section className="ct__hero">
-        <p className="ct__big">Let's build something.</p>
-        <p className="ct__text">
-          I'm open to opportunities and collaborations. Whether you have a project in mind or just want to connect, send me a message and
-          tell me what you're working on.
+    <div className="cx">
+      <section className="cx__hero">
+        <span className="cx__status">
+          <i aria-hidden="true" />
+          {profile.status}
+        </span>
+        <p className="cx__big">
+          Let's build
+          <br />
+          <span>something.</span>
         </p>
-        <div className="actions">
-          <a className="btn btn--gold" href={email.href}>
-            Email me
+        <p className="cx__text">
+          Whether you have a project in mind or just want to connect, send me a message and tell me what you're working on.
+        </p>
+
+        <div className="cx__cta">
+          <a className="cx__mail" href={email.href}>
+            <span className="cx__mail-label">Email me</span>
+            <span className="cx__mail-value">{email.value}</span>
+            <i aria-hidden="true" />
           </a>
           <button
-            className="btn"
+            className="cx__copy"
             onClick={() => {
               void navigator.clipboard?.writeText(email.value).then(() => {
                 setCopied(true)
@@ -26,30 +41,11 @@ export function ContactPage() {
               })
             }}
           >
-            {copied ? 'Copied' : 'Copy email address'}
+            {copied ? 'Copied' : 'Copy address'}
           </button>
         </div>
-      </section>
 
-      <section className="ct__cards">
-        {contacts.map((c) => (
-          <a key={c.label} className="ct__card" href={c.href} target={c.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
-            <span className="eyebrow">{c.label}</span>
-            <strong>{c.value}</strong>
-            <span className="ct__note">{c.note}</span>
-            <span className="ct__arrow" aria-hidden="true" />
-          </a>
-        ))}
-        <a className="ct__card ct__card--wide" href={profile.resume} download="JayMark_DelValle_Resume.pdf">
-          <span className="eyebrow">Resume</span>
-          <strong>Download the PDF</strong>
-          <span className="ct__note">Education, skills and projects</span>
-          <span className="ct__arrow" aria-hidden="true" />
-        </a>
-      </section>
-
-      <section className="ct__info">
-        <dl className="kv">
+        <dl className="cx__facts">
           <div>
             <dt>Based in</dt>
             <dd>{profile.location}</dd>
@@ -59,16 +55,13 @@ export function ContactPage() {
             <dd>{profile.timezone}</dd>
           </div>
           <div>
-            <dt>Status</dt>
-            <dd>{profile.status}</dd>
-          </div>
-          <div>
             <dt>Work setup</dt>
             <dd>{profile.workSetup}</dd>
           </div>
         </dl>
-        <div>
-          <h2 className="eyebrow">I can help with</h2>
+
+        <div className="cx__help">
+          <span className="eyebrow">I can help with</span>
           <p className="chips">
             {services.map((s) => (
               <span key={s.title} className="chip chip--big">
@@ -78,6 +71,32 @@ export function ContactPage() {
           </p>
         </div>
       </section>
+
+      {/* Channels, styled like the main menu: number, big label, value, arrow. */}
+      <nav className="cx__channels" aria-label="Contact channels">
+        <span className="eyebrow">Channels</span>
+        <ul>
+          {channels.map((c, i) => (
+            <li key={c.label}>
+              <a
+                className="cx__row"
+                href={c.href}
+                target={c.href.startsWith('mailto:') || c.download ? undefined : '_blank'}
+                rel="noreferrer"
+                download={c.download ? 'JayMark_DelValle_Resume.pdf' : undefined}
+              >
+                <span className="cx__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="cx__label">{c.label}</span>
+                <span className="cx__value">
+                  {c.value}
+                  <small>{c.note}</small>
+                </span>
+                <i className="cx__arrow" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   )
 }

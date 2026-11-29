@@ -23,6 +23,8 @@ export interface DepthOptions {
   anchor: 'left' | 'center' | 'right'
   /** Mirror the art (so a character can face the other way). */
   flip: boolean
+  /** How strong the 3D camera move is (1 = normal). Big close-ups need less, or near parts stretch. */
+  strength: number
 }
 
 const VERT = `
@@ -185,7 +187,7 @@ export function createDepthRenderer(
     kick *= 0.9
     const cx = Math.sin(t * 0.6) * 0.5 + pointer.x * 0.8 + kick * kickDir * 1.6
     const cy = Math.cos(t * 0.43) * 0.35 - pointer.y * 0.6
-    gl.uniform2f(uOffset, cx * STRENGTH[0], cy * STRENGTH[1])
+    gl.uniform2f(uOffset, cx * STRENGTH[0] * opts.strength, cy * STRENGTH[1] * opts.strength)
 
     gl.activeTexture(gl.TEXTURE0)
     gl.bindTexture(gl.TEXTURE_2D, tex.image)

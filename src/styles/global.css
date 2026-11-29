@@ -585,15 +585,38 @@ img {
   text-transform: uppercase;
 }
 
+/* Hint under the menu: a gold line draws in, then the text wipes in after it. */
 .menu__hint {
-  animation: hint-in 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
   min-height: 1.5em;
-  margin: 2.2rem 0 0 3ch;
-  padding-left: 0.8rem;
-  border-left: 3px solid var(--gold);
-  font-size: 1rem;
-  font-weight: 500;
+  margin: 2.4rem 0 0 3ch;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--ink-2);
+}
+
+.menu__hint::before {
+  content: '';
+  flex-shrink: 0;
+  width: 2.6rem;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left center;
+  animation: hint-line 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.menu__hint span {
+  animation: hint-in 0.45s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes hint-line {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* Details for the highlighted menu item: open callouts, no box (wide screens only).
@@ -794,7 +817,11 @@ img {
 @keyframes hint-in {
   from {
     opacity: 0;
-    transform: translateX(-12px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
   }
 }
 
