@@ -200,7 +200,7 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
       </div>
       <div className="menu__stage" ref={stage}>
         {/* Gentler 3D here: the art is shown very large, and a full-strength move stretches the reaching hand. */}
-        <Character ref={char} pose={menu[active].pose} echo="paper" fit="height" anchor="right" depth={0.45} />
+        <Character ref={char} pose={menu[active].pose} echo="paper" fit="height" anchor="right" depth={0.45} preload />
       </div>
 
       <nav className="menu__nav" aria-label="Main menu">

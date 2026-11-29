@@ -30,7 +30,7 @@ export function ProfilePage() {
     <div className="pf">
       <section className="pf-card">
         <figure className="pf-photo">
-          <img src={profile.photo} alt={profile.name} width={720} height={720} />
+          <img src={profile.photo} alt={profile.name} width={720} height={720} decoding="async" />
           <figcaption className="pill pill--live">
             <i aria-hidden="true" />
             {profile.statusShort}

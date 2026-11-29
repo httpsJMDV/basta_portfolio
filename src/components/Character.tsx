@@ -23,6 +23,8 @@ interface Props {
   flip?: boolean
   /** 3D camera strength (1 = normal). Lower it where the art is shown very large. */
   depth?: number
+  /** Get the other poses ready in idle time, for places that switch poses (the menu). */
+  preload?: boolean
 }
 
 /**
@@ -34,7 +36,7 @@ export const Character = forwardRef<HTMLDivElement, Props>(function Character(pr
 })
 
 const DepthCharacter = forwardRef<HTMLDivElement, Props>(function DepthCharacter(
-  { pose, echo, fit = 'contain', anchor = 'center', flip = false, depth = 1 },
+  { pose, echo, fit = 'contain', anchor = 'center', flip = false, depth = 1, preload = false },
   ref,
 ) {
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -50,13 +52,14 @@ const DepthCharacter = forwardRef<HTMLDivElement, Props>(function DepthCharacter
       anchor,
       flip,
       strength: depth,
+      preload,
     })
     return () => {
       swap.current?.kill()
       renderer.current?.destroy()
       renderer.current = null
     }
-  }, [echo, fit, anchor, flip, depth])
+  }, [echo, fit, anchor, flip, depth, preload])
 
   // Cut-in: slip out, swap the pose while hidden, slide back in while the camera whips sideways.
   useEffect(() => {

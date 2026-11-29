@@ -132,11 +132,11 @@ function QuestDetail({ quest }: { quest: Quest }) {
 
       {quest.images ? (
         <div className="viewer">
-          <img className="viewer__main" src={quest.images[shot]} alt={`${quest.title}, screenshot ${shot + 1} of ${quest.images.length}`} />
+          <img className="viewer__main" decoding="async" src={quest.images[shot]} alt={`${quest.title}, screenshot ${shot + 1} of ${quest.images.length}`} />
           <div className="viewer__thumbs">
             {quest.images.map((src, i) => (
               <button key={src} className={i === shot ? 'is-active' : ''} aria-label={`Screenshot ${i + 1}`} aria-pressed={i === shot} onClick={() => setShot(i)}>
-                <img src={src} alt="" loading="lazy" />
+                <img src={src} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

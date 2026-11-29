@@ -6,6 +6,15 @@ import { dur } from '../lib/motion'
 
 const ZOOMS = [1, 1.25, 1.5, 2] // 1 = whole page fits the stage
 
+// Start the heavy PDF work only after the page has slid in, and draw thumbnails in idle time,
+// so the screen change stays smooth.
+const SETTLE_MS = 700
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const idle = () =>
+  new Promise<void>((r) =>
+    typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(() => r(), { timeout: 600 }) : setTimeout(r, 60),
+  )
+
 /** Themed PDF viewer: draws the pages itself with pdf.js (loaded only when this mounts). */
 export function ResumeViewer({ src, fileName }: { src: string; fileName: string }) {
   const [doc, setDoc] = useState<PDFDocumentProxy | null>(null)
@@ -23,23 +32,32 @@ export function ResumeViewer({ src, fileName }: { src: string; fileName: string 
   // Load pdf.js and the document, then make small thumbnails of every page.
   useEffect(() => {
     let cancelled = false
+    let loading: { destroy(): Promise<void> } | null = null
+    let thumbTask: RenderTask | null = null
     ;(async () => {
       try {
+        await wait(SETTLE_MS)
+        if (cancelled) return
         const pdfjs = await import('pdfjs-dist')
         const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url')
         pdfjs.GlobalWorkerOptions.workerSrc = worker.default
-        const d = await pdfjs.getDocument({ url: src }).promise
+        const lt = pdfjs.getDocument({ url: src })
+        loading = lt
+        const d = await lt.promise
         if (cancelled) return
         setDoc(d)
         const urls: string[] = []
         for (let n = 1; n <= d.numPages; n++) {
+          await idle()
+          if (cancelled) return
           const p = await d.getPage(n)
           const base = p.getViewport({ scale: 1 })
           const vp = p.getViewport({ scale: 180 / base.width })
           const c = document.createElement('canvas')
           c.width = Math.round(vp.width)
           c.height = Math.round(vp.height)
-          await p.render({ canvas: c, viewport: vp }).promise
+          thumbTask = p.render({ canvas: c, viewport: vp })
+          await thumbTask.promise
           urls.push(c.toDataURL('image/png'))
         }
         if (!cancelled) setThumbs(urls)
@@ -47,8 +65,12 @@ export function ResumeViewer({ src, fileName }: { src: string; fileName: string 
         if (!cancelled) setFailed(true)
       }
     })()
+    // Leaving the page stops any PDF work still running, so it can't slow the next screen.
     return () => {
       cancelled = true
+      thumbTask?.cancel()
+      task.current?.cancel()
+      void loading?.destroy()
     }
   }, [src])
 

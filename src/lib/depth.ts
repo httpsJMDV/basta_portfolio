@@ -25,6 +25,8 @@ export interface DepthOptions {
   flip: boolean
   /** How strong the 3D camera move is (1 = normal). Big close-ups need less, or near parts stretch. */
   strength: number
+  /** Also get the other poses ready in idle time (the menu switches poses; section pages don't). */
+  preload: boolean
 }
 
 const VERT = `
@@ -110,24 +112,46 @@ export function createDepthRenderer(
   gl.uniform1f(uPad, PAD)
   gl.clearColor(0, 0, 0, 0)
 
-  // Load every pose up front so switching is instant.
+  // Poses go to the GPU only when needed: the first one right away, the others (menu only)
+  // one at a time when the browser is idle, so opening a screen never uploads them all at once.
   const loaded: Record<string, { image: WebGLTexture; depth: WebGLTexture; w: number; h: number }> = {}
+  const requested = new Set<string>()
   let alive = true
-  for (const [name, src] of Object.entries(sources)) {
-    Promise.all([loadImage(src.image), loadImage(src.depth)])
+  const ensure = (name: string) => {
+    const src = sources[name]
+    if (!src || requested.has(name)) return Promise.resolve()
+    requested.add(name)
+    return Promise.all([loadPicture(src.image, true), loadPicture(src.depth, false)])
       .then(([img, dep]) => {
         if (!alive) return
         loaded[name] = {
           image: texture(gl, img, true, !!gl2),
           depth: texture(gl, dep, false, false),
-          w: img.naturalWidth,
-          h: img.naturalHeight,
+          w: img.w,
+          h: img.h,
         }
       })
-      .catch(() => {})
+      .catch(() => requested.delete(name))
+  }
+  void ensure(first)
+
+  let timer = 0
+  let idle = 0
+  if (opts.preload) {
+    const rest = Object.keys(sources).filter((n) => n !== first)
+    const next = () => {
+      const name = rest.shift()
+      if (!alive || !name) return
+      void ensure(name).then(() => {
+        if (alive) idle = whenIdle(next)
+      })
+    }
+    // Wait for the screen change to finish before starting.
+    timer = window.setTimeout(() => (idle = whenIdle(next)), 900)
   }
 
   let pose = first
+  let drawn = first
   let kick = 0
   let kickDir = 1
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
@@ -153,7 +177,9 @@ export function createDepthRenderer(
   let raf = 0
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame)
-    const tex = loaded[pose]
+    // Until a newly picked pose is ready, keep showing the last one instead of going blank.
+    if (loaded[pose]) drawn = pose
+    const tex = loaded[drawn]
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (!tex) return
 
@@ -200,6 +226,7 @@ export function createDepthRenderer(
   return {
     setPose(name) {
       pose = name
+      void ensure(name)
     },
     kick(direction = 1) {
       kick = 1
@@ -208,6 +235,8 @@ export function createDepthRenderer(
     destroy() {
       alive = false
       cancelAnimationFrame(raf)
+      clearTimeout(timer)
+      cancelIdle(idle)
       window.removeEventListener('pointermove', onPointer)
       ro.disconnect()
       gl.getExtension('WEBGL_lose_context')?.loseContext()
@@ -232,12 +261,13 @@ function link(gl: WebGLRenderingContext, vs: string, fs: string) {
   return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null
 }
 
-function texture(gl: WebGLRenderingContext, img: HTMLImageElement, premultiply: boolean, mipmaps: boolean) {
+function texture(gl: WebGLRenderingContext, pic: Picture, premultiply: boolean, mipmaps: boolean) {
   const t = gl.createTexture()!
   gl.bindTexture(gl.TEXTURE_2D, t)
-  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiply)
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img)
+  // A ready bitmap is already flipped and premultiplied; an <img> needs the upload to do it.
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, !pic.ready)
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !pic.ready && premultiply)
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic.source)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR)
@@ -251,13 +281,78 @@ function texture(gl: WebGLRenderingContext, img: HTMLImageElement, premultiply: 
   return t
 }
 
-function loadImage(src: string) {
-  return new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = reject
-    img.src = src
-  })
+// Pictures are downloaded and decoded once, off the main thread, and shared by every renderer,
+// so opening a page doesn't decode the same big picture again.
+// Where the browser can, they become ImageBitmaps that are already flipped and premultiplied:
+// those upload to the GPU about 3x faster than an <img>.
+type Picture = { source: ImageBitmap | HTMLImageElement; w: number; h: number; ready: boolean }
+const pictures = new Map<string, Promise<Picture>>()
+
+// Checks once that createImageBitmap really flips (some older browsers ignore the option).
+const bitmapsOK: Promise<boolean> = (async () => {
+  try {
+    if (typeof createImageBitmap !== 'function') return false
+    const a = document.createElement('canvas')
+    a.width = 1
+    a.height = 2
+    const ax = a.getContext('2d')!
+    ax.fillStyle = '#f00'
+    ax.fillRect(0, 0, 1, 1)
+    ax.fillStyle = '#00f'
+    ax.fillRect(0, 1, 1, 1)
+    const bmp = await createImageBitmap(a, { imageOrientation: 'flipY', premultiplyAlpha: 'premultiply' })
+    const b = document.createElement('canvas')
+    b.width = 1
+    b.height = 2
+    const bx = b.getContext('2d')!
+    bx.drawImage(bmp, 0, 0)
+    bmp.close()
+    const top = bx.getImageData(0, 0, 1, 1).data
+    return top[2] > 200 && top[0] < 50 // blue on top means it was flipped
+  } catch {
+    return false
+  }
+})()
+
+function loadPicture(src: string, premultiply: boolean) {
+  const key = `${src}|${premultiply}`
+  let p = pictures.get(key)
+  if (!p) {
+    p = bitmapsOK
+      .then(async (ok): Promise<Picture> => {
+        if (ok) {
+          const blob = await (await fetch(src)).blob()
+          const bmp = await createImageBitmap(blob, {
+            imageOrientation: 'flipY',
+            premultiplyAlpha: premultiply ? 'premultiply' : 'none',
+          })
+          return { source: bmp, w: bmp.width, h: bmp.height, ready: true }
+        }
+        const img = new Image()
+        img.decoding = 'async'
+        img.src = src
+        await img.decode()
+        return { source: img, w: img.naturalWidth, h: img.naturalHeight, ready: false }
+      })
+      .catch((err) => {
+        pictures.delete(key)
+        throw err
+      })
+    pictures.set(key, p)
+  }
+  return p
+}
+
+// requestIdleCallback where the browser has it (not every Safari), a short timeout otherwise.
+const hasIdle = typeof window.requestIdleCallback === 'function'
+
+function whenIdle(fn: () => void): number {
+  return hasIdle ? window.requestIdleCallback(fn, { timeout: 1500 }) : window.setTimeout(fn, 120)
+}
+
+function cancelIdle(id: number) {
+  if (hasIdle) window.cancelIdleCallback(id)
+  else clearTimeout(id)
 }
 
 /** True when the browser can draw WebGL (checked once). */

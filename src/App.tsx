@@ -17,6 +17,13 @@ export default function App() {
   const busy = useRef(false)
   const pending = useRef<Screen | null>(null)
 
+  // Swap screens. The last opened page is saved in the same update (not on the key press),
+  // so the page being left doesn't redraw itself right as the sweep starts.
+  const show = useCallback((next: Screen) => {
+    setScreen(next)
+    if (next !== 'title' && next !== 'menu') setLastSection(next)
+  }, [])
+
   // Gold sweep that covers the screen, swaps it, then uncovers it.
   // A request made mid-sweep (a quick click on the menu) runs right after it.
   const go = useCallback(function run(next: Screen) {
@@ -25,25 +32,30 @@ export default function App() {
       return
     }
     if (!motionOK || !wipe.current) {
-      setScreen(next)
+      show(next)
       return
     }
     busy.current = true
-    gsap
-      .timeline({
-        onComplete: () => {
-          busy.current = false
-          const queued = pending.current
-          pending.current = null
-          if (queued) run(queued)
-        },
-      })
-      .set(wipe.current, { display: 'block', xPercent: -130 })
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy.current = false
+        const queued = pending.current
+        pending.current = null
+        if (queued) run(queued)
+      },
+    })
+    tl.set(wipe.current, { display: 'block', xPercent: -130 })
       .to(wipe.current, { xPercent: 0, duration: 0.34, ease: 'power3.in' })
-      .add(() => setScreen(next))
+      .add(() => {
+        show(next)
+        // Stay covered until the new screen has been built and drawn once. Building it is the
+        // heavy moment; done behind the sweep, the reveal that follows runs smoothly.
+        tl.pause()
+        requestAnimationFrame(() => requestAnimationFrame(() => tl.resume()))
+      })
       .to(wipe.current, { xPercent: 130, duration: 0.46, ease: 'power3.out' }, '+=0.04')
       .set(wipe.current, { display: 'none' })
-  }, [])
+  }, [show])
 
   const start = useCallback(() => {
     if (busy.current) return
@@ -53,10 +65,7 @@ export default function App() {
 
   // The menu plays its own select sound and animation before calling this.
   const open = useCallback(
-    (id: SectionId) => {
-      setLastSection(id)
-      go(id)
-    },
+    (id: SectionId) => go(id),
     [go],
   )
 
@@ -65,7 +74,6 @@ export default function App() {
     (id: SectionId) => {
       if (busy.current) return
       sfx.move()
-      setLastSection(id)
       go(id)
     },
     [go],
