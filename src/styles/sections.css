@@ -1171,113 +1171,268 @@
   align-items: start;
 }
 
-.jr__timeline {
+/* ---------- Timeline ---------- */
+.tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Diamond node, coloured by kind (shared by the legend and the timeline). */
+.tl-legend__item i,
+.tl__node {
+  width: 12px;
+  height: 12px;
+  rotate: 45deg;
+  border: 2px solid var(--ink);
+  background: var(--gold);
+}
+
+.tl--milestone i,
+.tl--milestone .tl__node {
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+.tl--work i,
+.tl--work .tl__node {
+  background: var(--gold-deep);
+}
+
+.tl--education i,
+.tl--education .tl__node {
+  background: var(--paper);
+}
+
+.tl {
+  --rail: 1.1rem; /* x of the vertical line */
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jr__year {
-  display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
-  gap: 1.25rem;
-  padding: 1.25rem 0;
-  border-top: 2px solid var(--ink);
+.tl::before {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: 0.8rem;
+  left: calc(var(--rail) - 1.5px);
+  width: 3px;
+  background: linear-gradient(var(--ink), var(--ink)) no-repeat top / 100% 100%;
 }
 
-.jr__label {
+.tl__year + .tl__year {
+  margin-top: 1.2rem;
+}
+
+/* Year marker sitting on the rail, with a hairline running to the right. */
+.tl__marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.tl__marker span {
+  position: relative;
+  z-index: 1;
+  padding: 0.35rem 0.9rem 0.28rem 0.75rem;
+  background: var(--ink);
+  color: var(--gold);
   font-family: var(--display);
-  font-size: 2.4rem;
+  font-size: 1.7rem;
   line-height: 1;
-  color: var(--gold-deep);
+  letter-spacing: 0.04em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.6rem) 100%, 0 100%);
 }
 
-.jr__year ul {
-  display: grid;
-  gap: 0.75rem;
+.tl__marker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.tl__entries {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.jr__entry {
-  padding: 0.9rem 1.1rem;
+.tl__entry {
+  position: relative;
+  padding-left: calc(var(--rail) * 2 + 0.6rem);
+}
+
+.tl__node {
+  position: absolute;
+  left: calc(var(--rail) - 6px);
+  top: 1.35rem;
+  z-index: 1;
+}
+
+/* Short tick from the node to the text. */
+.tl__entry::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail) + 8px);
+  top: calc(1.35rem + 5px);
+  width: calc(var(--rail) - 2px);
+  height: 2px;
+  background: var(--rule);
+}
+
+.tl__body {
+  padding: 0.85rem 1rem 0.9rem;
+  border-left: 3px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.tl__entry:hover .tl__body {
   background: #fffdf8;
-  border: 1px solid rgba(22, 20, 15, 0.14);
-  border-left: 5px solid var(--gold);
+  border-left-color: var(--gold);
 }
 
-.jr__entry--milestone {
-  border-left-color: var(--ink);
-}
-
-.jr__entry--education {
-  border-left-color: var(--gold-pale);
-}
-
-.jr__entry--work {
-  border-left-color: var(--gold-deep);
-  border-left-style: double;
-  border-left-width: 6px;
-}
-
-.jr__kind {
-  font-size: 0.64rem;
+.tl__kind {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold-deep);
+  border: 1px solid var(--ink);
 }
 
-.jr__entry h2 {
-  margin: 0.2rem 0 0.3rem;
+.tl--milestone .tl__kind {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.tl--work .tl__kind {
+  background: var(--gold);
+}
+
+.tl--project .tl__kind {
+  background: var(--gold-pale);
+  border-color: transparent;
+}
+
+.tl__body h2 {
+  margin: 0.4rem 0 0.25rem;
   font-size: 1.08rem;
 }
 
-.jr__entry p {
+.tl__body p {
   margin: 0;
+  max-width: 60ch;
   line-height: 1.5;
   color: var(--ink-2);
 }
 
+/* End of the line. */
+.tl__start {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: calc(var(--rail) * 2 + 0.6rem);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.tl__start::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--rail) - 9px);
+  top: 50%;
+  width: 18px;
+  height: 3px;
+  background: var(--ink);
+}
+
 .jr__side {
   position: sticky;
-  top: 1rem;
+  top: 4.5rem;
   display: grid;
   gap: 1.25rem;
 }
 
-.awards {
+/* ---------- Achievements: trophy plates ---------- */
+.trophies {
   display: grid;
-  gap: 0.9rem;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.awards li {
+.trophy {
   display: grid;
-  grid-template-columns: 2.4rem 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.9rem;
+  padding-right: 0.9rem;
+  background: var(--paper);
+  border: 1px solid rgba(22, 20, 15, 0.16);
+  transition: transform 0.18s, box-shadow 0.18s;
 }
 
-.awards__medal {
-  position: relative;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 6px var(--gold), inset 0 0 0 7px rgba(22, 20, 15, 0.4);
+.trophy:hover {
+  transform: translateX(4px);
+  box-shadow: -4px 0 0 var(--gold);
 }
 
-.awards strong {
+/* Year on an ink ribbon with a notched tail. */
+.trophy__year {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 5.6rem;
+  padding: 0.55rem 1.2rem 0.5rem 0.8rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 50%, 100% 100%, 0 100%);
+}
+
+.trophy__text strong {
   display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
-.awards span {
-  font-size: 0.8rem;
+.trophy__text span {
+  font-size: 0.76rem;
   color: var(--ink-2);
+}
+
+.trophy__star {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }
 
 /* =========================================================
@@ -1285,19 +1440,44 @@
    ========================================================= */
 .rs {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 1.75rem;
-  align-items: start;
 }
 
-/* Stays in view while the side column scrolls, so there's no empty space under it. */
+/* Viewer and summary stretch to the same height: the taller one sets it, the other fills. */
+.rs__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
 .rs__doc {
-  position: sticky;
-  top: 4.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rs__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rs__grow {
+  flex: 1;
+}
+
+.rs__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
 }
 
 /* ---------- Themed PDF viewer ---------- */
 .pv {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   border: 2px solid var(--ink);
   box-shadow: 8px 8px 0 var(--gold);
   background: var(--ink);
@@ -1407,8 +1587,9 @@
 }
 
 /* Thumbnail rail on the left, the "desk" the page sits on to its right.
-   Height is chosen so the whole page is visible on first view, under the page header. */
+   The stage grows to fill the column (min height keeps a whole page readable). */
 .pv__body {
+  flex: 1;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
 }
@@ -1417,7 +1598,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: clamp(440px, calc(100vh - 420px), 760px);
+  min-height: clamp(440px, calc(100vh - 420px), 760px);
   overflow: hidden;
   background: repeating-linear-gradient(-60deg, transparent 0 22px, rgba(22, 20, 15, 0.05) 22px 23px), var(--paper-2);
 }
@@ -1425,6 +1606,8 @@
 .pv__stage.is-zoomed {
   place-items: start center;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) var(--ink);
 }
 
 .pv__sheet {
@@ -1534,11 +1717,6 @@
   border-color: var(--gold);
 }
 
-.rs__side {
-  display: grid;
-  gap: 1.25rem;
-}
-
 .rs__name {
   margin: 0;
   font-family: var(--display);
@@ -1562,35 +1740,58 @@
   line-height: 1.6;
 }
 
-.edu {
+/* Year + entry rows (Experience, Education) with a gold tick on the left. */
+.rs-list {
   display: grid;
-  gap: 0.9rem;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.edu li {
+.rs-list li {
   display: grid;
-  grid-template-columns: 3.6rem 1fr;
-  gap: 0.8rem;
+  grid-template-columns: 3.8rem 1fr;
+  gap: 0.9rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--rule);
 }
 
-.edu__year {
+.rs-list li:first-child {
+  border-top: 0;
+  padding-top: 0.2rem;
+}
+
+.rs-list__year {
+  align-self: start;
+  padding: 0.2rem 0.4rem 0.15rem;
+  background: var(--ink);
+  color: var(--gold);
   font-family: var(--display);
-  font-size: 1.3rem;
+  font-size: 1.05rem;
   line-height: 1.1;
-  color: var(--gold-deep);
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.35rem) 100%, 0 100%);
 }
 
-.edu strong {
+.rs-list strong {
   display: block;
+  font-size: 1rem;
 }
 
-.edu span {
+.rs-list span {
+  display: block;
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--ink-2);
+}
+
+.rs-list .rs-list__org {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
 }
 
 /* =========================================================
@@ -1724,7 +1925,8 @@
   .qp__facts,
   .sk__top,
   .jr,
-  .rs,
+  .rs__top,
+  .rs__bottom,
   .ct__info {
     grid-template-columns: 1fr;
   }
@@ -1786,12 +1988,11 @@
   .hud__track {
     display: none;
   }
-  .jr__year {
-    grid-template-columns: 4.2rem minmax(0, 1fr);
-    gap: 0.9rem;
+  .tl {
+    --rail: 0.8rem;
   }
-  .jr__label {
-    font-size: 1.7rem;
+  .tl__marker span {
+    font-size: 1.35rem;
   }
   .usage li {
     grid-template-columns: 6rem minmax(0, 1fr) 4.6rem;

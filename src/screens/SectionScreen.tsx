@@ -24,8 +24,8 @@ const REVEAL = [
   '.pf-card', '.pf .stat', '.pf-about > *', '.xp__item', '.card', '.block-title',
   '.filters', '.qp__grid',
   '.sk__focus > *', '.sk__top .stat', '.usage', '.ab',
-  '.jr__year', '.jr__side .panel',
-  '.rs__doc', '.rs__side .panel',
+  '.tl-legend', '.tl__year', '.jr__side .panel',
+  '.rs__top', '.rs__bottom > *',
   '.ct__hero', '.ct__card', '.ct__info > *',
 ].join(',')
 

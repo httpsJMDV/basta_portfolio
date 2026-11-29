@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { menu, type SectionId } from '../content/menu'
 import { profile } from '../content/profile'
 import { Character } from '../components/Character'
+import { MenuInfo } from '../components/MenuInfo'
 import { sfx } from '../lib/sfx'
 import { bgm } from '../lib/music'
 import { dur, motionOK } from '../lib/motion'
@@ -114,8 +115,10 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
       tl.from('.menu__panel', { xPercent: -100, duration: dur(0.6) })
         .from('.menu .character', { xPercent: -25, opacity: 0, duration: dur(0.7) }, '-=0.4')
         .from('.menu__item', { x: 90, opacity: 0, duration: dur(0.5), stagger: 0.05 }, '-=0.55')
-        .from('.menu__bar', { scaleX: 0, transformOrigin: 'left center', duration: dur(0.35) }, '-=0.2')
+        // Fade only: a transform tween here would overwrite the bar's position and tilt set by placeBar.
+        .from('.menu__bar', { opacity: 0, duration: dur(0.35) }, '-=0.2')
         .from('.menu__hint', { opacity: 0, duration: dur(0.3) }, '-=0.1')
+        .from('.minfo', { x: 60, opacity: 0, duration: dur(0.5) }, '-=0.4')
       if (motionOK) {
         // Slow handheld-camera drift on the whole character, plus breathing.
         gsap.fromTo(stage.current, { rotation: -1.2, scale: 1 }, { rotation: 1.2, scale: 1.03, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut' })
@@ -227,6 +230,8 @@ export function MenuScreen({ initial, onSelect }: { initial: SectionId | null; o
           {menu[active].hint}
         </p>
       </nav>
+
+      <MenuInfo id={menu[active].id} />
 
       <div className="menu__flash" ref={flash} aria-hidden="true" />
     </div>

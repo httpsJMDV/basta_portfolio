@@ -3,28 +3,48 @@ import { quests } from '../../content/projects'
 
 // Group the timeline by year, newest first (the order in profile.ts).
 const years = [...new Set(journey.map((j) => j.year))]
+const kinds = ['Milestone', 'Work', 'Project', 'Education'] as const
 
 export function JourneyPage() {
   return (
     <div className="jr">
-      <ol className="jr__timeline">
-        {years.map((year) => (
-          <li key={year} className="jr__year">
-            <span className="jr__label">{year}</span>
-            <ul>
-              {journey
-                .filter((j) => j.year === year)
-                .map((j) => (
-                  <li key={j.title} className={`jr__entry jr__entry--${j.kind.toLowerCase()}`}>
-                    <span className="jr__kind">{j.kind}</span>
-                    <h2>{j.title}</h2>
-                    <p>{j.note}</p>
-                  </li>
-                ))}
-            </ul>
+      <div className="jr__main">
+        <ul className="tl-legend" aria-label="Legend">
+          {kinds.map((k) => (
+            <li key={k} className={`tl-legend__item tl--${k.toLowerCase()}`}>
+              <i aria-hidden="true" />
+              {k}
+            </li>
+          ))}
+        </ul>
+
+        <ol className="tl">
+          {years.map((year) => (
+            <li key={year} className="tl__year">
+              <div className="tl__marker">
+                <span>{year}</span>
+              </div>
+              <ul className="tl__entries">
+                {journey
+                  .filter((j) => j.year === year)
+                  .map((j) => (
+                    <li key={j.title} className={`tl__entry tl--${j.kind.toLowerCase()}`}>
+                      <i className="tl__node" aria-hidden="true" />
+                      <div className="tl__body">
+                        <span className="tl__kind">{j.kind}</span>
+                        <h2>{j.title}</h2>
+                        <p>{j.note}</p>
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            </li>
+          ))}
+          <li className="tl__start" aria-hidden="true">
+            <span>Start</span>
           </li>
-        ))}
-      </ol>
+        </ol>
+      </div>
 
       <aside className="jr__side">
         <div className="panel">
@@ -59,16 +79,15 @@ export function JourneyPage() {
 
         <div className="panel">
           <h2 className="eyebrow">Achievements</h2>
-          <ul className="awards">
+          <ul className="trophies">
             {awards.map((a) => (
-              <li key={a.title}>
-                <span className="awards__medal" aria-hidden="true" />
-                <div>
+              <li key={a.title} className="trophy">
+                <span className="trophy__year">{a.year}</span>
+                <div className="trophy__text">
                   <strong>{a.title}</strong>
-                  <span>
-                    {a.where} · {a.year}
-                  </span>
+                  <span>{a.where}</span>
                 </div>
+                <i className="trophy__star" aria-hidden="true" />
               </li>
             ))}
           </ul>

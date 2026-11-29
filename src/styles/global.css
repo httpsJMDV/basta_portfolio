@@ -205,156 +205,145 @@ img {
   height: 100vh;
 }
 
-/* "Press any key": keycap (or tap ripple on phones) + dark plate with a gold sheen + chevrons. */
+/* Start prompt: spinning gold diamond + big label with a gold highlight that wipes across. */
 .title__start {
   position: absolute;
   z-index: 3;
   left: var(--pad);
-  bottom: 10vh;
+  bottom: 11vh;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.1rem;
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
-  font-family: var(--display);
-  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  text-align: left;
+  rotate: -4deg;
 }
 
-.start__icon--key svg {
-  display: block;
-  width: 3.1rem;
-  overflow: visible;
-}
-
-.keycap__base {
-  fill: var(--ink);
-}
-
-.keycap__top rect {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-}
-
-.keycap__top path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.keycap__top {
-  animation: keypress 1.8s ease-in-out infinite;
-}
-
-@keyframes keypress {
-  0%,
-  55%,
-  100% {
-    transform: translateY(0);
-  }
-  65%,
-  78% {
-    transform: translateY(7px);
-  }
-}
-
-.start__icon--tap {
-  display: none;
+.start__diamond {
   position: relative;
+  flex-shrink: 0;
   width: 2.6rem;
   height: 2.6rem;
 }
 
-.start__icon--tap i {
+.start__diamond::before,
+.start__diamond::after {
+  content: '';
   position: absolute;
-  inset: 25%;
-  border-radius: 50%;
+  inset: 18%;
+  rotate: 45deg;
+}
+
+/* Solid gold diamond that turns a half step every few seconds. */
+.start__diamond::before {
   background: var(--gold);
-  outline: 2px solid var(--ink);
+  border: 2.5px solid var(--ink);
+  animation: diamond-turn 3.2s cubic-bezier(0.7, 0, 0.2, 1) infinite;
 }
 
-.start__icon--tap i + i {
-  inset: 0;
-  background: none;
-  outline: 0;
+/* Thin outline that pulses outward from it. */
+.start__diamond::after {
   border: 2px solid var(--ink);
-  animation: ripple 1.6s ease-out infinite;
+  animation: diamond-ping 1.6s ease-out infinite;
 }
 
-@keyframes ripple {
+.start__diamond i {
+  position: absolute;
+  inset: 42%;
+  z-index: 1;
+  background: var(--ink);
+  rotate: 45deg;
+}
+
+@keyframes diamond-turn {
+  0%,
+  55% {
+    rotate: 45deg;
+  }
+  75%,
+  100% {
+    rotate: 225deg;
+  }
+}
+
+@keyframes diamond-ping {
   from {
-    transform: scale(0.45);
-    opacity: 1;
+    scale: 0.8;
+    opacity: 0.9;
   }
   to {
-    transform: scale(1.15);
+    scale: 1.7;
     opacity: 0;
   }
 }
 
-.start__plate {
-  position: relative;
-  overflow: hidden;
-  padding: 0.5em 1.3em 0.42em 1.1em;
-  background: var(--ink);
-  color: var(--paper);
-  clip-path: polygon(0.6em 0, 100% 0, calc(100% - 0.6em) 100%, 0 100%);
+.start__text {
+  display: flex;
+  flex-direction: column;
 }
 
-.start__plate::after {
+.start__main {
+  position: relative;
+  z-index: 0;
+  padding: 0 0.25em;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Gold highlighter that wipes in, holds, then wipes out. */
+.start__main::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(201, 161, 63, 0.65) 50%, transparent 65%);
-  transform: translateX(-110%);
-  animation: sheen 2.8s ease-in-out infinite 1s;
-}
-
-@keyframes sheen {
-  0% {
-    transform: translateX(-110%);
-  }
-  45%,
-  100% {
-    transform: translateX(110%);
-  }
-}
-
-.title__start:hover .start__plate,
-.title__start:focus-visible .start__plate {
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0.08em;
+  height: 0.5em;
   background: var(--gold);
-  color: var(--ink);
+  transform: skewX(-14deg);
+  animation: highlight-wipe 2.8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+}
+
+@keyframes highlight-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  35%,
+  70% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+.title__start:hover .start__main::before,
+.title__start:focus-visible .start__main::before {
+  animation: none;
+  clip-path: inset(0 0 0 0);
+  height: 100%;
+  bottom: 0;
+}
+
+.start__sub {
+  margin-top: 0.4rem;
+  padding-left: 0.3em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 
 .title__start-text--touch {
   display: none;
-}
-
-.start__chevrons {
-  display: flex;
-  gap: 0.2rem;
-}
-
-.start__chevrons i {
-  width: 0.62em;
-  height: 0.95em;
-  background: var(--gold);
-  clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%);
-  animation: chevron 1.2s ease-in-out infinite;
-}
-
-.start__chevrons i:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.start__chevrons i:nth-child(3) {
-  animation-delay: 0.3s;
 }
 
 @keyframes chevron {
@@ -366,28 +355,6 @@ img {
   50% {
     opacity: 1;
     transform: translateX(4px);
-  }
-}
-
-/* Slowly turning gold sunburst behind the character, fading out at the edges.
-   `rotate` (not transform) so it doesn't fight the GSAP entrance scale. */
-.title__burst {
-  position: absolute;
-  left: calc(73vw - 70vh);
-  top: calc(58% - 70vh);
-  width: 140vh;
-  height: 140vh;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, rgba(201, 161, 63, 0.24) 0deg 5deg, transparent 5deg 15deg);
-  -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 68%);
-  mask-image: radial-gradient(circle, #000 18%, transparent 68%);
-  animation: burst-spin 120s linear infinite;
-  pointer-events: none;
-}
-
-@keyframes burst-spin {
-  to {
-    rotate: 360deg;
   }
 }
 
@@ -433,220 +400,34 @@ img {
   color: var(--gold);
 }
 
-/* Save-file card (top right). */
-.save {
+/* Small corner labels. */
+.title__corner {
   position: absolute;
   z-index: 3;
-  top: clamp(1.25rem, 5vh, 3.5rem);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.title__corner--left {
+  left: var(--pad);
+  bottom: clamp(1rem, 3.5vh, 2rem);
+}
+
+.title__corner--right {
   right: var(--pad);
-  width: 310px;
-  padding: 0.85rem 1rem 0.75rem;
-  background: #fffdf8;
-  border: 1.5px solid var(--ink);
-  border-top: 4px solid var(--gold);
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  cursor: pointer;
+  top: clamp(1.5rem, 6vh, 4rem);
 }
 
-.save__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.save__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  color: var(--ink);
-}
-
-.save__status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 0 rgba(201, 161, 63, 0.7);
-  animation: save-pulse 1.8s infinite;
-}
-
-@keyframes save-pulse {
-  70% {
-    box-shadow: 0 0 0 7px rgba(201, 161, 63, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(201, 161, 63, 0);
-  }
-}
-
-.save__name {
-  display: block;
-  margin: 0.4rem 0 0.25rem;
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.save__row {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
-.save__lv {
-  font-family: var(--display);
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-}
-
-.save__lv b {
-  margin-left: 0.15rem;
-  font-weight: 400;
-  font-size: 1.45rem;
-  color: var(--gold-deep);
-}
-
-.save__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0.55rem 0 0.6rem;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.save__stats div {
-  padding: 0.35rem 0;
-}
-
-.save__stats div + div {
-  padding-left: 0.7rem;
-  border-left: 1px solid var(--rule);
-}
-
-.save__stats dt {
-  font-size: 0.55rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-}
-
-.save__stats dd {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 1.35rem;
-  line-height: 1.1;
-}
-
-.save__progress {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.save__bar {
-  height: 9px;
-  background: var(--paper-2);
-  border: 1px solid var(--ink);
-}
-
-.save__bar i {
-  display: block;
-  height: 100%;
-  background: repeating-linear-gradient(-45deg, var(--gold) 0 5px, #d9b660 5px 8px);
-  border-right: 2px solid var(--ink);
-}
-
-.save__years {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.2rem;
-  padding: 0 2.4rem 0 3.6rem;
-  font-size: 0.55rem;
-  font-weight: 700;
-  color: var(--ink-2);
-}
-
-/* Broadcast-style ticker along the bottom edge. */
-.ticker {
-  position: absolute;
-  z-index: 4;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  background: var(--ink);
-  border-top: 3px solid var(--gold);
-  color: var(--paper);
-}
-
-.ticker__track {
-  display: flex;
-  width: max-content;
-  animation: ticker 45s linear infinite;
-}
-
-.ticker__run {
-  display: flex;
-}
-
-.ticker__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding-right: 1.6rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.ticker__item i {
-  width: 7px;
-  height: 7px;
-  background: var(--gold);
-  rotate: 45deg;
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (hover: none) {
-  .title__start-text--keys,
-  .start__icon--key {
+  .title__start-text--keys {
     display: none;
   }
   .title__start-text--touch {
     display: inline;
-  }
-  .start__icon--tap {
-    display: block;
   }
 }
 
@@ -813,6 +594,152 @@ img {
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink-2);
+}
+
+/* Info card for the highlighted menu item (right side, wide screens only).
+   Centred with `translate` and revealed with clip-path, so neither fights the GSAP x tween. */
+.minfo {
+  position: absolute;
+  z-index: 2;
+  right: clamp(1.5rem, 3vw, 4rem);
+  top: 50%;
+  translate: 0 -50%;
+  width: 290px;
+  background: #fffdf8;
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--gold);
+  animation: minfo-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.minfo::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+@keyframes minfo-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.minfo__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  background: var(--ink);
+  border-bottom: 3px solid var(--gold);
+  color: var(--paper);
+}
+
+.minfo__num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.minfo__title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.minfo__big {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem 0.5rem;
+}
+
+.minfo__big strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 3.2rem;
+  line-height: 0.9;
+}
+
+.minfo__big span {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.minfo__rows {
+  margin: 0;
+  padding: 0 0.9rem;
+}
+
+.minfo__rows div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.minfo__rows dt {
+  flex-shrink: 0;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.minfo__rows dd {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.minfo__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.6rem 0.9rem 0;
+}
+
+.minfo__chips span {
+  padding: 0.2rem 0.45rem;
+  background: var(--paper-2);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.minfo__hint {
+  margin: 0.8rem 0 0;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1279px) {
+  .minfo {
+    display: none;
+  }
 }
 
 @keyframes hint-in {
@@ -1005,15 +932,14 @@ img {
     width: 86vw;
     height: 54vh;
   }
-  .save,
-  .title__tag {
+  .title__tag,
+  .title__corner--right {
     display: none;
   }
-  .title__burst {
-    left: calc(60vw - 60vh);
-    top: calc(78% - 60vh);
-    width: 120vh;
-    height: 120vh;
+  /* The character sits right behind the prompt on phones, so give the text a backing. */
+  .start__text {
+    padding: 0.35rem 0.6rem 0.4rem 0.2rem;
+    background: var(--paper);
   }
   .title__halftone {
     width: 100vw;
