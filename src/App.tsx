@@ -15,18 +15,29 @@ export default function App() {
   const [lastSection, setLastSection] = useState<SectionId | null>(null)
   const wipe = useRef<HTMLDivElement>(null)
   const busy = useRef(false)
+  const pending = useRef<Screen | null>(null)
 
   // Gold sweep that covers the screen, swaps it, then uncovers it.
-  const go = useCallback((next: Screen) => {
-    if (busy.current) return
-    busy.current = true
-    if (!motionOK || !wipe.current) {
-      setScreen(next)
-      busy.current = false
+  // A request made mid-sweep (a quick click on the menu) runs right after it.
+  const go = useCallback(function run(next: Screen) {
+    if (busy.current) {
+      pending.current = next
       return
     }
+    if (!motionOK || !wipe.current) {
+      setScreen(next)
+      return
+    }
+    busy.current = true
     gsap
-      .timeline({ onComplete: () => void (busy.current = false) })
+      .timeline({
+        onComplete: () => {
+          busy.current = false
+          const queued = pending.current
+          pending.current = null
+          if (queued) run(queued)
+        },
+      })
       .set(wipe.current, { display: 'block', xPercent: -130 })
       .to(wipe.current, { xPercent: 0, duration: 0.34, ease: 'power3.in' })
       .add(() => setScreen(next))
@@ -40,10 +51,9 @@ export default function App() {
     go('menu')
   }, [go])
 
+  // The menu plays its own select sound and animation before calling this.
   const open = useCallback(
     (id: SectionId) => {
-      if (busy.current) return
-      sfx.select()
       setLastSection(id)
       go(id)
     },

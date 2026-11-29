@@ -20,6 +20,12 @@ export function TitleScreen({ onStart }: { onStart: () => void }) {
       if (motionOK) {
         gsap.to('.title__start-cursor', { opacity: 0, repeat: -1, yoyo: true, duration: 0.5, ease: 'steps(1)', delay: 1.6 })
         gsap.to('.title .character__art', { y: -8, repeat: -1, yoyo: true, duration: 2.4, ease: 'sine.inOut' })
+        // Every few seconds the name glitches sideways for a split second.
+        gsap
+          .timeline({ repeat: -1, repeatDelay: 3.4, delay: 2.4 })
+          .to('.title__line', { x: 10, skewX: -10, duration: 0.05, stagger: 0.03 })
+          .to('.title__line', { x: -6, skewX: 6, duration: 0.05, stagger: 0.03 })
+          .to('.title__line', { x: 0, skewX: 0, duration: 0.1, ease: 'power2.out' })
       }
     }, root)
     return () => ctx.revert()

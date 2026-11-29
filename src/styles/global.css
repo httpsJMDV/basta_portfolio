@@ -87,6 +87,17 @@ img {
   overflow: visible;
 }
 
+.character__art--image {
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(18px 10px 0 var(--gold));
+  user-select: none;
+}
+
+.menu .character__art--image {
+  filter: drop-shadow(18px 10px 0 var(--paper));
+}
+
 .character__body > * {
   fill: var(--ink);
 }
@@ -303,13 +314,51 @@ img {
   user-select: none;
 }
 
-.menu .character {
+.menu__stage {
   grid-column: 1;
   grid-row: 1;
   align-self: end;
   justify-self: center;
   z-index: 1;
   height: 90vh;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.menu__stage .character {
+  height: 100%;
+}
+
+.menu__sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 5px;
+  margin-top: -2.5px;
+  background: var(--gold);
+  clip-path: polygon(20% 0, 100% 0, 80% 100%, 0 100%);
+  transform-origin: left center;
+}
+
+.spark--ink {
+  background: var(--ink);
+  width: 20px;
+}
+
+.menu__flash {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .menu .character__echo > * {
@@ -392,6 +441,7 @@ img {
 }
 
 .menu__hint {
+  animation: hint-in 0.3s ease-out;
   min-height: 1.5em;
   margin: 2.2rem 0 0 3ch;
   padding-left: 0.8rem;
@@ -399,6 +449,13 @@ img {
   font-size: 1rem;
   font-weight: 500;
   color: var(--ink-2);
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
 }
 
 /* ---------- HUD (top and bottom bars) ---------- */
@@ -625,6 +682,12 @@ img {
 .facts dd {
   margin: 0;
   font-weight: 500;
+}
+
+.profile .credit {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-2);
 }
 
 /* Quests */
@@ -971,7 +1034,7 @@ img {
   .menu__monogram {
     display: none;
   }
-  .menu .character {
+  .menu__stage {
     position: absolute;
     right: -4vw;
     bottom: 0;
@@ -1026,5 +1089,6 @@ img {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }

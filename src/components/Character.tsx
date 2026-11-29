@@ -1,21 +1,27 @@
 import { forwardRef } from 'react'
+import { characterArt } from '../content/character'
 
-// Stand-in until the real character art is ready.
-// When it is, swap the <svg> for <img src="/character/idle.png" alt="" />
-// and keep the wrapper so the animations still work.
+// The character beside the menu. Uses the PNG from content/character.ts when set,
+// otherwise a placeholder silhouette. Either way it gets the gold offset "cut-in" shadow.
 export const Character = forwardRef<HTMLDivElement, { className?: string }>(function Character({ className }, ref) {
   return (
     <div ref={ref} className={`character ${className ?? ''}`} aria-hidden="true">
-      <svg viewBox="0 0 400 600" className="character__art">
-        <g className="character__echo">
-          <Figure />
-        </g>
-        <g className="character__body">
-          <Figure />
-        </g>
-        <path className="character__collar" d="M150 330 L200 420 L250 330" />
-      </svg>
-      {import.meta.env.DEV && <span className="character__note">placeholder art</span>}
+      {characterArt ? (
+        <img className="character__art character__art--image" src={characterArt} alt="" draggable={false} />
+      ) : (
+        <>
+          <svg viewBox="0 0 400 600" className="character__art">
+            <g className="character__echo">
+              <Figure />
+            </g>
+            <g className="character__body">
+              <Figure />
+            </g>
+            <path className="character__collar" d="M150 330 L200 420 L250 330" />
+          </svg>
+          {import.meta.env.DEV && <span className="character__note">placeholder art</span>}
+        </>
+      )}
     </div>
   )
 })

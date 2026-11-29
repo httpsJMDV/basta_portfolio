@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { menu, type SectionId } from '../content/menu'
 import { contacts, journey, profile, skills } from '../content/profile'
+import { characterCredit } from '../content/character'
 import { QuestLog } from './QuestLog'
 import { dur } from '../lib/motion'
 
@@ -62,6 +63,7 @@ const bodies: Record<SectionId, () => ReactNode> = {
             <dd>{profile.goal}</dd>
           </div>
         </dl>
+        {characterCredit && <p className="credit">{characterCredit}</p>}
       </div>
     </div>
   ),
