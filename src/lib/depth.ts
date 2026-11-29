@@ -135,6 +135,16 @@ export function createDepthRenderer(
   }
   void ensure(first)
 
+  // Download and decode every pose early (off the main thread, and shared, so after the title
+  // screen it's already done). A pose picked later then appears at once; only the quick GPU
+  // upload is left.
+  const warm = window.setTimeout(() => {
+    for (const s of Object.values(sources)) {
+      loadPicture(s.image, true).catch(() => {})
+      loadPicture(s.depth, false).catch(() => {})
+    }
+  }, 400)
+
   let timer = 0
   let idle = 0
   if (opts.preload) {
@@ -235,6 +245,7 @@ export function createDepthRenderer(
     destroy() {
       alive = false
       cancelAnimationFrame(raf)
+      clearTimeout(warm)
       clearTimeout(timer)
       cancelIdle(idle)
       window.removeEventListener('pointermove', onPointer)
