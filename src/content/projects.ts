@@ -75,13 +75,16 @@ export const quests: Quest[] = [
     tier: 'main',
     status: 'school',
     year: '2026',
-    summary: 'A plant workspace built with a team and presented in October 2026.',
+    summary:
+      'A botanical discovery platform: identify a plant from a photo, learn about it in an AI chat, keep your own collection and journal, and share finds with a community. Built as a team and presented in October 2026.',
     points: [
-      'Laravel back end with a React and TypeScript front end',
-      'Live updates pushed to the browser with Laravel Echo',
-      'Built and presented as a team project',
+      'Photo identification with Pl@ntNet, and plant Q&A in a Groq-powered AI workspace',
+      'Personal plant collection, notes and a growth journal',
+      'Private and public discovery maps for where each plant was found',
+      'Community feed, stories, messages and plant ID requests, updated live',
     ],
-    stack: ['Laravel', 'React', 'TypeScript', 'Tailwind CSS', 'Laravel Echo'],
+    stack: ['Laravel', 'React', 'TypeScript', 'Inertia', 'Tailwind CSS', 'Laravel Echo', 'Groq', 'Pl@ntNet'],
+    images: [1, 2, 3, 4, 5].map((n) => asset(`images/plantifier-${n}.webp`)),
   },
   {
     id: 'medimoms',
